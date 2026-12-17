@@ -1,0 +1,48 @@
+name: Verify TinyTrace
+on:
+  pull_request:
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install checksum-verified Gno and Node
+        run: bash scripts/bootstrap.sh
+      - name: Install test-only dependencies
+        run: |
+          source scripts/env.sh
+          npm ci --ignore-scripts
+      - name: Format, lint and test the realm
+        run: |
+          source scripts/env.sh
+          gno fmt -C realm -diff .
+          gno lint -C realm .
+          gno test -C realm -v .
+      - name: Frontend, shared URLs and downloaded regression
+        run: |
+          source scripts/env.sh
+          npm test
+          node scripts/check-regression.mjs
+      - name: Local chain and anonymous public replay
+        run: |
+          source scripts/env.sh
+          gnodev -home "$PWD/.local/dev" -C realm -no-watch >.cache/gnodev.log 2>&1 &
+          chain_pid=$!
+          trap 'kill "$chain_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:26657/status >/dev/null; then break; fi
+            sleep 1
+          done
+          node scripts/check-local.mjs
+      - name: Upload verification evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: tinytrace-verification
+          path: |
+            docs/verification.json
+            docs/regression.json

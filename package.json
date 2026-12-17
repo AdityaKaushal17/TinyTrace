@@ -1,0 +1,14 @@
+{
+  "name": "tinytrace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Double Ticket: a deterministic debugging puzzle verified by Gno",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:regression": "node scripts/check-regression.mjs",
+    "test:local": "node scripts/check-local.mjs"
+  },
+  "engines": { "node": ">=22" },
+  "devDependencies": { "linkedom": "0.18.12" }
+}
