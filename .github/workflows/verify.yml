@@ -28,6 +28,14 @@ jobs:
           source scripts/env.sh
           npm test
           node scripts/check-regression.mjs
+      - name: Install Chromium for browser checks
+        run: |
+          source scripts/env.sh
+          PLAYWRIGHT_BROWSERS_PATH="$PWD/.tools/pw-browsers" npx playwright install --with-deps chromium
+      - name: Browser controls, responsive layouts and actual download
+        run: |
+          source scripts/env.sh
+          npm run test:browser
       - name: Local chain and anonymous public replay
         run: |
           source scripts/env.sh
@@ -46,3 +54,5 @@ jobs:
           path: |
             docs/verification.json
             docs/regression.json
+            docs/browser-verification.json
+            docs/screenshots/

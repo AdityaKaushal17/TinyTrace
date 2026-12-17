@@ -79,7 +79,7 @@ const report = {
   trailingRejected:'ABACA', replayURL, anonymousHTTPStatus:page.status, nativeActionsPrefill:true,
   sourceSHA256: (await import('node:crypto')).createHash('sha256').update(readFileSync(resolve(root, 'realm/tinytrace.gno'))).digest('hex'),
   onyx:{status:'blocked: no deployer selected/funded', transaction:null, replayURL:null, gpas:'not submitted'},
-  browserVisualQA:'not verified: browser automation failed during startup due to host permissions'
+  browserVisualQA:'See docs/browser-verification.json for separately executed browser checks'
 };
 mkdirSync(resolve(root,'docs'),{recursive:true});
 writeFileSync(resolve(root,'docs/verification.json'), JSON.stringify(report,null,2)+'\n');

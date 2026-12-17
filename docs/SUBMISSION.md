@@ -4,9 +4,9 @@
 
 **Mainnet verification transaction:** PENDING — no transaction signed or broadcast.
 
-**Website:** planned `https://adityakaushal17.github.io/TinyTrace/`, not published.
+**Website:** https://adityakaushal17.github.io/TinyTrace/ — published, anonymous HTTP 200.
 
-**Repository:** intended `https://github.com/AdityaKaushal17/TinyTrace`, not created.
+**Repository:** https://github.com/AdityaKaushal17/TinyTrace — public, main branch pushed.
 
 **Onyx replay:** PENDING — requires the owner's deployer and free faucet tokens.
 
@@ -23,12 +23,16 @@ The application is plain HTML, CSS and JavaScript, with no paid backend. Its dar
 - Four Gno tests pass with v1.9.0 and Onyx's v1.9.0-rc.2 compiler.
 - Thirteen frontend/engine tests pass; 9,841 bounded sequences are explored.
 - ABAC accepted on the local chain; repeated ABAC returns the same ID without new storage; ABA and trailing actions rejected.
-- Local replay read without authentication: HTTP 200.
+- Local replay read without authentication: HTTP 200, including a fresh Chromium browser context.
+- Chromium controls, sharing, actual download, and 1440/1280/768/390-pixel layouts pass without overflow or console errors.
+- GitHub-hosted Gno/frontend/regression/local-chain CI passed; GitHub Pages deployed.
 - The actual exported ZIP was extracted; the original failed the invariant, and the fixed implementation passed the identical test.
 - [Receipts and source hash](verification.json), [regression output](regression.json), [75-second demo](DEMO.md).
 
 ## Before submitting
 
-Complete the real Onyx deployment/activation and public website. Mainnet still requires funding and explicit approval. Fill the two mainnet fields above only from successful receipts and working public pages. Confirm public repository visibility, Pages deployment, actual wallet cancellation/signing and mobile/desktop browser behavior.
+Complete the real Onyx deployment/activation. Mainnet still requires funding and explicit approval. Fill the two mainnet fields above only from successful receipts and working public pages. Public repository visibility, Pages deployment and mobile/desktop browser behavior are verified. Actual wallet cancellation/signing still needs an owner-controlled wallet.
 
 The deadline supplied in the brief is **18 December 2026, 01:00 UTC** (**06:30 IST**). The official [DoraHacks event page](https://dorahacks.io/hackathon/gnome-tavern/detail) returned HTTP 405 to automated reads, so its current competition requirements and required submission fields were **not independently confirmed**. Review that page in a normal browser before submitting. The two mainnet fields above reflect the owner's brief, not a fabricated confirmation from the competition page.
+
+The owner-provided judging weights are technical execution 40%, user experience 20%, creativity 20%, and documentation/demo 20%. These are recorded from the brief; the event page remains the authority. No DoraHacks submission has been made.

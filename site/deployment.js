@@ -10,5 +10,5 @@ globalThis.TinyTraceDeployment = {
     trace: 'ABAC'
   },
   onyx: null,
-  repositoryURL: null
+  repositoryURL: 'https://github.com/AdityaKaushal17/TinyTrace'
 };

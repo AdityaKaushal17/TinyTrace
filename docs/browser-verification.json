@@ -1,0 +1,40 @@
+{
+  "checkedAt": "2026-12-17T00:20:52.611Z",
+  "url": "http://127.0.0.1:4174/",
+  "browser": "160.0.8195.19",
+  "layouts": [
+    {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "columns": 2
+    },
+    {
+      "width": 1280,
+      "scrollWidth": 1280,
+      "columns": 2
+    },
+    {
+      "width": 768,
+      "scrollWidth": 768,
+      "columns": 2
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "columns": 1
+    }
+  ],
+  "checks": [
+    "Guest-button ABAC: original Ben/Cy #2; fixed Cy #3",
+    "Exact 1440 / 1280 / 768 / 390 CSS-pixel viewports; no horizontal overflow; mobile queues stack",
+    "Mobile undo/reset, keyboard moves, timeline branching and automatic playback",
+    "AAAAABAC → ABAC, deterministic removed moves 2–5, 50% reduction",
+    "Actual clipboard/share round trip retains subpath; malformed trace rejected",
+    "Actual Chromium download: exact ZIP bytes, same Gno test fails original and passes fixed",
+    "Unavailable RPC reports retry guidance and playground remains usable",
+    "Fresh browser context reads local replay #1, with no wallet or prior cookies"
+  ],
+  "consoleErrors": [],
+  "walletSigning": "not attempted; native Actions opens externally",
+  "onyx": "not deployed"
+}

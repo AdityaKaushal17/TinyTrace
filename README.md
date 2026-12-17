@@ -2,13 +2,17 @@
 
 **Mainnet realm:** not deployed. **Mainnet verification transaction:** none.
 
-Find a programming bug in four moves, replay it, and turn it into a runnable regression test. TinyTrace's **Double Ticket** challenge runs the same guest movements through an original queue and a fixed queue. A Gno realm independently verifies successful traces and publishes wallet-free replay pages.
+**Find the smallest sequence that breaks the program.** Replay the failure and turn it into a runnable regression test. TinyTrace's **Double Ticket** challenge runs the same guest movements through an original queue and a fixed queue. A Gno realm independently verifies successful traces and publishes wallet-free replay pages.
 
-**Play now:** open [site/index.html](site/index.html), or run the local server below. No wallet or sign-up is needed.
+**[Play TinyTrace](https://adityakaushal17.github.io/TinyTrace/)** · [Public repository](https://github.com/AdityaKaushal17/TinyTrace) · [CI](https://github.com/AdityaKaushal17/TinyTrace/actions)
 
-**Website:** prepared for <https://adityakaushal17.github.io/TinyTrace/>; **not published yet**. The intended GitHub repository does not currently exist. Only the static `site/` directory will be published.
+No wallet or sign-up is needed. You can also open [site/index.html](site/index.html) or run the local server below.
 
-## Deployment status — 16 December 2026
+**Website: published**, anonymous HTTP 200 on 17 December 2026. GitHub Actions verifies the realm, exports and local chain before Pages deploys only the static `site/` directory.
+
+![Double Ticket debugger showing the original duplicate and fixed tickets](docs/screenshots/desktop-1280.png)
+
+## Deployment status — 17 December 2026
 
 | Target | Exact path / URL | Status |
 | --- | --- | --- |
@@ -30,7 +34,7 @@ The final address-based path will be `gno.land/r/<deployer-public-address>/tinyt
 1. Click **Asha joins**, **Ben joins**, **Asha leaves**, **Cy joins** — `ABAC`.
 2. The original gives Ben and Cy **#2**. The fixed queue gives Ben **#2**, Cy **#3**.
 3. Scrub the timeline to inspect the first bad transition. Branch from an earlier state, undo, reset, or replay automatically. Keyboard shortcuts: **A**, **B**, **C**.
-4. Minimize the trace. This finds a **minimum-length subsequence** of the supplied trace. Exhaustive tests establish that four moves are also globally shortest for Double Ticket.
+4. Choose **Try an 8-move trace**, then **Minimize trace**. `AAAAABAC → ABAC` removes moves 2–5, a 50% reduction. The before/after comparison shows each removed move. Exhaustive tests establish that four moves are globally shortest for Double Ticket.
 5. Download the ZIP. Its original and fixed folders contain the **same regression test**. Run `gno test .` in each: original fails, fixed passes.
 6. Open the verified local replay. When Onyx is deployed, **Verify in gnoweb Actions** will open the native form with your trace filled in. Only recording a trace requires signing.
 
@@ -68,6 +72,8 @@ gno lint -C realm .
 gno test -C realm -v .
 npm test
 node scripts/check-regression.mjs
+PLAYWRIGHT_BROWSERS_PATH="$PWD/.tools/pw-browsers" npx playwright install chromium
+npm run test:browser
 # Requires the local chain:
 node scripts/check-local.mjs
 ```
@@ -82,12 +88,12 @@ node scripts/check-local.mjs
 | Actual generated ZIP extracted and tested with Gno | Original fails for the intended invariant; fixed passes |
 | Repeated ABAC and invalid submissions | Same replay ID / unchanged storage |
 | Anonymous gnoweb replay and prefilled Actions link | HTTP 200 / correct ABAC argument |
-| Desktop/mobile screenshot inspection | **Not verified**: browser automation failed at startup due to host permissions |
+| Actual Chromium controls, clipboard, download and screenshots | Passed at 1440 / 1280 / 768 / 390 CSS pixels; no horizontal overflow or unexpected console errors |
 | Wallet signing/rejection in a real browser | **Not verified**: submission uses external native Actions; no custom wallet integration |
-| Hosted website, Onyx deployment, GPAS activation | **Not verified / not completed** |
-| GitHub-hosted CI execution | Workflow prepared; not run remotely |
+| Public website and GitHub-hosted CI | Published; realm, frontend, ZIP and local-chain jobs passed on a fresh Linux runner |
+| Onyx deployment and GPAS activation | **Not completed**: owner account/funding/signing required |
 
-[Regression evidence](docs/regression.json) includes the test's SHA-256, identical-file check and real Gno output. Tests use a DOM implementation; those checks do not establish visual layout or actual browser downloads. CSS supports mobile layouts and reduced motion, pending browser QA.
+[Regression evidence](docs/regression.json) includes the test’s SHA-256, identical-file check and real Gno output from an actual Chromium download. [Browser evidence](docs/browser-verification.json) records viewport measurements and interactions; [screenshots](docs/screenshots/) show the layouts and local wallet-free replay. DOM tests supplement these real browser checks. No actual wallet signing has been tested.
 
 ## Architecture
 
@@ -112,6 +118,6 @@ See [deployment details](docs/DEPLOYMENT.md), [75-second demo](docs/DEMO.md), [s
 
 ## Scope and credits
 
-Double Ticket is the only shipped challenge. The optional Go CLI and Missing Penny remain deferred until deployment is secured. The frontend uses system fallbacks for Inter/Geist and IBM Plex Mono; it makes no font-service request. The branching-path logo is original SVG. [Gno](https://github.com/gnolang/gno) supplies the VM, development chain and native web interface. [LinkeDOM](https://github.com/WebReflection/linkedom) is a test-only dependency. GitHub Pages and Actions are the prepared hosting/CI path; no paid backend is needed.
+Double Ticket is the only shipped challenge. The optional Go CLI and Missing Penny remain deferred until deployment is secured. The frontend uses system fallbacks for Inter/Geist and IBM Plex Mono; it makes no font-service request. The branching-path logo is original SVG. [Gno](https://github.com/gnolang/gno) supplies the VM, development chain and native web interface. [LinkeDOM](https://github.com/WebReflection/linkedom) and [Playwright](https://playwright.dev/) are test-only dependencies. GitHub Pages and Actions host and verify the public demo; no paid backend is needed.
 
 An open-source license has not been selected by the owner. Code published to Gno.land is subject to the network's applicable license and publishing terms. Toolchain binaries, local keys, caches and chain state are excluded from the public repository.

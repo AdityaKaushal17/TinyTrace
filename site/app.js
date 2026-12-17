@@ -1,5 +1,5 @@
 'use strict';
-const {names, maxMoves, simulate, sourceFile, moduleFile, testFile, minimize, exportFiles, sharedTrace} = TinyTrace;
+const {names, maxMoves, simulate, sourceFile, moduleFile, testFile, minimizeResult, exportFiles, sharedTrace} = TinyTrace;
 const byId = id => document.getElementById(id);
 const localHost = location.protocol === 'file:' || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
 const deployment = TinyTraceDeployment.onyx || (localHost ? TinyTraceDeployment.local : null);
@@ -70,7 +70,7 @@ function render() {
     byId('submit-link').href = base + '$help&func=Verify&trace=' + encodeURIComponent(trace);
   }
 }
-function update(next) { simulate(next); stop(); trace = next; cursor = trace.length; byId('export').open = false; byId('share-url').hidden = true; message(''); render(); }
+function update(next) { simulate(next); stop(); trace = next; cursor = trace.length; byId('export').open = false; byId('share-url').hidden = true; byId('minimization').hidden = true; message(''); render(); }
 function seek(next) { stop(); cursor = Math.max(0, Math.min(trace.length, next)); render(); }
 function move(letter) { if (!simulate(trace.slice(0,cursor)).duplicate && cursor < maxMoves) update(trace.slice(0,cursor) + letter); }
 for (const letter of 'ABC') { const button = document.createElement('button'); button.type = 'button'; button.onclick = () => move(letter); byId('guests').append(button); }
@@ -90,9 +90,19 @@ byId('play').onclick = () => {
   timer = setInterval(() => { cursor++; render(); if (cursor === trace.length) stop(); },700);
 };
 byId('minimize').onclick = () => {
-  const previous = trace, minimized = minimize(trace); update(minimized);
-  message(previous === minimized ? trace + ' is already a minimum-length failing subsequence.' : previous + ' → ' + minimized + ': minimum-length failing subsequence (' + trace.length + ' moves).');
+  const previous = trace, result = minimizeResult(trace); update(result.trace);
+  byId('before-trace').replaceChildren(...[...previous].map((letter, i) => {
+    const move = document.createElement(result.removed.includes(i + 1) ? 'del' : 'span');
+    move.textContent = letter; move.title = 'Move ' + (i + 1) + (result.removed.includes(i + 1) ? ' removed' : ' kept');
+    return move;
+  }));
+  byId('after-trace').textContent = result.trace;
+  byId('reduction').textContent = result.removed.length ? previous.length + ' → ' + result.trace.length + ' moves · ' + result.removed.length + ' removed (' + Math.round(result.removed.length / previous.length * 100) + '%)' : 'Already minimal · ' + result.trace.length + ' moves';
+  byId('removed-moves').textContent = result.removed.length ? 'Removed original moves ' + result.removed.join(', ') + '. The duplicate is still the final move.' : 'No moves can be removed while preserving a valid failure.';
+  byId('minimization').hidden = false;
+  message(previous === result.trace ? trace + ' is already a minimum-length failing subsequence.' : previous + ' → ' + trace + ': minimum-length failing subsequence (' + trace.length + ' moves).');
 };
+byId('long-example').onclick = () => { update('AAAAABAC'); message('Eight-move example loaded. Minimize it to remove the unnecessary moves.'); };
 async function copyText(text, success) {
   byId('share-url').value = text; byId('share-url').hidden = false;
   try { await navigator.clipboard.writeText(text); message(success); }
@@ -109,6 +119,7 @@ function save(name,data,type='text/plain;charset=utf-8') {
   link.href=url; link.download=name; document.body.append(link); link.click(); link.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 byId('source').onclick = () => save('queue.gno',sourceFile); byId('test').onclick = () => save('queue_test.gno',testFile(trace)); byId('module').onclick = () => save('gnomod.toml',moduleFile);
+byId('copy-test').onclick = () => copyText(testFile(trace), 'Regression test copied.');
 byId('download').onclick = () => { save('tinytrace-'+trace+'.zip',TinyTraceZip(exportFiles(trace)),'application/zip'); message('Regression package downloaded. Run gno test . in original/ and fixed/.'); };
 if (TinyTraceDeployment.repositoryURL) byId('github-link').href = TinyTraceDeployment.repositoryURL;
 if (deployment) {

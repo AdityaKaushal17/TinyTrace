@@ -78,17 +78,24 @@ func TestUniqueTickets(t *testing.T) {
   }
   // At most 2^8 subsequences, ordered by length. This is a minimum-length
   // subsequence of this trace, not a claim about every possible challenge.
-  function minimize(trace) {
+  function minimizeResult(trace) {
     if (!simulate(trace).duplicate) throw new Error('Find a duplicate first.');
     for (let length = 1; length <= trace.length; length++) {
       for (let mask = 1; mask < 2 ** trace.length; mask++) {
         const candidate = [...trace].filter((_, i) => mask & (1 << i)).join('');
         if (candidate.length !== length) continue;
-        try { if (simulate(candidate).duplicate) return candidate; } catch {}
+        try {
+          if (simulate(candidate).duplicate) return {
+            trace: candidate,
+            kept: [...trace].map((_, i) => i + 1).filter(i => mask & (1 << (i - 1))),
+            removed: [...trace].map((_, i) => i + 1).filter(i => !(mask & (1 << (i - 1))))
+          };
+        } catch {}
       }
     }
-    return trace;
+    throw new Error('No failing subsequence found.');
   }
+  function minimize(trace) { return minimizeResult(trace).trace; }
   function exportFiles(trace) {
     const test = testFile(trace);
     return {
@@ -106,7 +113,7 @@ func TestUniqueTickets(t *testing.T) {
     simulate(trace);
     return trace;
   }
-  const api = {names, maxMoves, simulate, sourceFile, moduleFile, testFile, minimize, exportFiles, sharedTrace};
+  const api = {names, maxMoves, simulate, sourceFile, moduleFile, testFile, minimize, minimizeResult, exportFiles, sharedTrace};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.TinyTrace = api;
 })(globalThis);

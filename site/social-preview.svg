@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#121217"/><path d="M65 65v30c0 15 14 15 27 15s28 0 28 22M65 95c0 16 21 16 21 37" fill="none" stroke="#b9a3ff" stroke-width="4"/>
+<g fill="#b9a3ff"><circle cx="65" cy="65" r="7"/><circle cx="86" cy="132" r="7"/></g><circle cx="120" cy="132" r="7" fill="#f29a80"/>
+<g font-family="Arial, sans-serif" fill="#efeee7"><text x="155" y="107" font-size="40" font-weight="700">TinyTrace</text><text x="65" y="225" font-size="52" font-weight="700">Find the smallest sequence</text><text x="65" y="289" font-size="52" font-weight="700">that breaks the program.</text><text x="65" y="346" font-size="24" fill="#a5b2a9">Double Ticket · A playable debugging puzzle · Gnome Tavern</text></g>
+<rect x="65" y="402" width="510" height="160" rx="12" fill="#1b1b23" stroke="#f29a80"/><rect x="595" y="402" width="540" height="160" rx="12" fill="#1b1b23" stroke="#8ddbb5"/>
+<g font-family="monospace" font-size="22"><text x="90" y="447" fill="#f29a80">ORIGINAL · FAIL</text><text x="620" y="447" fill="#8ddbb5">FIXED · PASS</text><text x="90" y="518" fill="#efeee7">Ben #2    Cy #2</text><text x="620" y="518" fill="#efeee7">Ben #2    Cy #3</text></g></svg>

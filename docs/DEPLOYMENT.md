@@ -1,6 +1,6 @@
 # Deployment handoff
 
-Status on 16 December 2026: local end-to-end verified; Onyx and mainnet **not deployed**. The default user keyring was empty. No public deployer address has been provided. No money has been spent and no mainnet transaction has been signed.
+Status on 17 December 2026: local end-to-end verified; Onyx and mainnet **not deployed**. The default user keyring was empty. No public deployer address has been provided. No money has been spent and no mainnet transaction has been signed.
 
 ## Verified network facts
 
@@ -92,10 +92,8 @@ Observed mainnet rates: `1ugnot / 1000 gas`, `100ugnot / byte`; default deposit 
 
 ## Public GitHub repository and Pages
 
-The GitHub connector is authenticated as `AdityaKaushal17`. Looking up `AdityaKaushal17/TinyTrace` returned 404. This folder initially had no `.git` directory. macOS's native Git fails because Command Line Tools are absent; a project-local Git library is available for preparing the local commit. No credentials or old Git history were present in this checkout.
+Publication was explicitly authorized on 17 December. [AdityaKaushal17/TinyTrace](https://github.com/AdityaKaushal17/TinyTrace) is public, and [the website](https://adityakaushal17.github.io/TinyTrace/) returns HTTP 200. The authenticated Homebrew Git/GitHub CLI installations were used. The clean baseline is commit `14fc742cf81adaad82ac8f87726d15c2abc89961`; commits are unsigned because the owner's personal signing key was locked. No global signing settings were changed.
 
-The owner must approve public publication and create an **empty public repository named `TinyTrace`**, or provide an existing repository. Repository creation is not supported by the available GitHub connector. Do not initialize a conflicting README in GitHub. Use `main` for the prepared repository; if the eventual default branch differs, adjust [pages.yml](../.github/workflows/pages.yml) before publication.
+Pages uses **GitHub Actions**, and [pages.yml](../.github/workflows/pages.yml) deploys only `site/` after verification. Asset paths and share URLs support the `/TinyTrace/` subpath. No paid hosting is used. The first fresh-runner check revealed a missing GNOROOT during bootstrap; this was fixed. Later Pages artifact/API failures were transient, and a new run deployed successfully.
 
-The source is prepared for <https://adityakaushal17.github.io/TinyTrace/>. In GitHub, choose **Settings → Pages → Source: GitHub Actions**. The Pages workflow waits for verification and uploads **only `site/`**. All asset paths are relative, and share links retain `/TinyTrace/`. No wallet, backend, or paid hosting is required to play. Once the repository exists and publication is approved, push the reviewed commit, inspect the workflow result, and test the public website in a fresh browser before marking it live.
-
-Native Actions signing and browser screenshots remain unverified in this environment: browser automation failed during startup because its runtime could not read the host OpenSSL configuration. DOM tests and HTTP checks passed; they do not replace those remaining browser checks.
+Chromium verified controls, clipboard, downloads, responsive layouts and a fresh wallet-free local replay. [Browser evidence](browser-verification.json) and [screenshots](screenshots/) are committed. Actual wallet cancellation/signing remains unverified; the playground delegates it to native gnoweb Actions.

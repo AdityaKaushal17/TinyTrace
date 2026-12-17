@@ -36,6 +36,9 @@ test('no solution is exposed before request; limit, hint and minimum subsequence
  await a.click('hint-button');assert.equal(a.el('hint-text').hidden,false);
  for(let i=0;i<8;i++)a.el('guests').children[0].onclick();assert.ok(a.el('guests').children[0].disabled);assert.match(a.el('headline').textContent,/Eight moves/);
  const b=app('https://example.test/?trace=AAAAABAC');await b.click('minimize');assert.equal(b.el('trace-code').textContent,'ABAC');assert.match(b.el('action-message').textContent,/minimum-length/);
+ assert.equal(b.el('minimization').hidden,false);assert.equal(b.el('before-trace').textContent,'AAAAABAC');assert.equal(b.el('after-trace').textContent,'ABAC');
+ assert.match(b.el('reduction').textContent,/4 removed \(50%\)/);assert.equal(b.el('before-trace').querySelectorAll('del').length,4);
+ await b.click('long-example');assert.equal(b.el('trace-code').textContent,'AAAAABAC');assert.equal(b.el('minimization').hidden,true);
 });
 test('shared links, copy fallback and hosted network labeling',async()=>{
  const a=app('https://adityakaushal17.github.io/TinyTrace/?trace=ABAC');assert.equal(a.el('trace-code').textContent,'ABAC');assert.ok(a.el('replay-link').hidden);
