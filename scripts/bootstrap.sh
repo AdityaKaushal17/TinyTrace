@@ -36,5 +36,5 @@ fi
 ln -sfn "../$node_dir/bin/node" .tools/bin/node
 ln -sfn "../$node_dir/bin/npm" .tools/bin/npm
 printf 'Ready. Run: source scripts/env.sh\n'
-.tools/bin/gno version
+GNOROOT="$PWD/.tools/gno-1.9.0" .tools/bin/gno version
 OPENSSL_CONF=/dev/null .tools/bin/node --version
