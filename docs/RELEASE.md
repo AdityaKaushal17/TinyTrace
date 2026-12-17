@@ -14,8 +14,9 @@ Release: [onyx-demo-v1](https://github.com/AdityaKaushal17/TinyTrace/releases/ta
 | Native gnoweb Actions | **PASS** for form/command prefill | ABAC prefilled; Execute not clicked; browser wallet signing remains untested |
 | Frontend and minimization | **PASS** | 13 JS/DOM tests; AAAAABAC and CCABAC reduce to ABAC |
 | Desktop/mobile and actual production website | **PASS** | [Hosted browser report](hosted-browser-verification.json), 1440/1280/768/390/360 px, no overflow or console errors |
-| Public GitHub source and Pages | **PASS** | [CI/Pages run](https://github.com/AdityaKaushal17/TinyTrace/actions/runs/50172483971), source commit `de2c6bdcb0f98e45b88f68461dc8d4af207c4ffc`; later media/docs commits retain the same playground assets |
+| Public GitHub source and Pages | **PASS** | [CI/Pages run](https://github.com/AdityaKaushal17/TinyTrace/actions/runs/50173534569), release source commit `4e79e0f4f8aa9f4907adf0779b1a2b75ab2ce99a`; production assets match byte for byte |
 | FFmpeg and actual demo | **PASS** | Free local FFmpeg; H.264 MP4, captions, cover, screenshots, actual playback and seeking; [recording report](demo/recording.json) |
+| Public demo downloads and watch page | **PASS** | Anonymous HTTP 200; release assets match local SHA-256; public Chromium playback at 1920×1080, **74.88 seconds**, and mobile layout; [publication report](publication.json) |
 | Mainnet preparation | **PASS** | Reviewed source staged, same replacement identity, exact path and private command in [handoff](DEPLOYMENT.md) |
 | Mainnet funding and exact cost | **BLOCKED** | Balance 0; projection 0.7377 GNOT, request 1 sponsored GNOT; exact cost requires approved private simulation |
 | Mainnet signing, deployment, GPAS and replay | **PENDING** | No approval, signature, transaction or submission performed |

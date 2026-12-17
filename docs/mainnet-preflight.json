@@ -1,12 +1,12 @@
 {
-  "checkedAt": "2026-12-17T22:08:56.520Z",
+  "checkedAt": "2026-12-17T22:35:00.392Z",
   "address": "g1vem5dgv84d0atc6u4ydp6xwpasrcf0lc93a0g7",
   "keyAlias": "tinytrace-deployer-v2",
   "realmPath": "gno.land/r/g1vem5dgv84d0atc6u4ydp6xwpasrcf0lc93a0g7/tinytrace",
   "sourceSHA256": "89471e136d6f4b8019978aa5bcce309fb7a388dab412299c1f9a579891bae26a",
   "chainId": "gnoland-1",
   "rpc": "https://rpc.gno.land:443",
-  "observedHeight": "2356647",
+  "observedHeight": "2357046",
   "readOnly": true,
   "sourceStaged": true,
   "queries": {
