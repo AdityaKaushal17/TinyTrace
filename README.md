@@ -2,7 +2,7 @@
 
 **Find the smallest sequence that breaks the program.**
 
-[Play now](https://adityakaushal17.github.io/TinyTrace/) · [Verified Onyx replay](https://onyx.testnets.gno.land/r/g1vem5dgv84d0atc6u4ydp6xwpasrcf0lc93a0g7/tinytrace:1) · [Demo](docs/DEMO.md) · [CI](https://github.com/AdityaKaushal17/TinyTrace/actions)
+[Play now](https://adityakaushal17.github.io/TinyTrace/) · [Verified Onyx replay](https://onyx.testnets.gno.land/r/g1vem5dgv84d0atc6u4ydp6xwpasrcf0lc93a0g7/tinytrace:1) · [Watch the demo](https://adityakaushal17.github.io/TinyTrace/demo.html) · [CI](https://github.com/AdityaKaushal17/TinyTrace/actions)
 
 TinyTrace is a playable debugging puzzle for Gnome Tavern. Double Ticket sends the same moves through an original queue and a fixed queue. Find a failure, inspect its history, minimize the reproduction, and download a regression test. A Gno realm independently replays submitted moves and stores a public record on its network.
 
@@ -35,7 +35,7 @@ Verified on 17 December 2026 UTC. Full receipts, source comparison and anonymous
 | ABAC verification transaction | `ZjyTVfQmzM5pqW3kJOov6ozXZgKHF4O81H+4LtebMvY=` |
 | Verification height / gas used | **1928431** / **2,258,139** |
 | Transaction return | `(1 int)` — replay ID **1** |
-| GPAS | [Passed](https://gpas.onyx.testnets.gno.land/?path=gno.land%2Fr%2Fg1vem5dgv84d0atc6u4ydp6xwpasrcf0lc93a0g7%2Ftinytrace), verdict **2026-12-17T16:41:15Z**; package status **live** |
+| GPAS | [Passed](https://gpas.onyx.testnets.gno.land/?path=gno.land%2Fr%2Fg1vem5dgv84d0atc6u4ydp6xwpasrcf0lc93a0g7%2Ftinytrace), first observed **2026-12-17T16:41:15Z**; package status **live** |
 | Source SHA-256 | `89471e136d6f4b8019978aa5bcce309fb7a388dab412299c1f9a579891bae26a` — deployed source matches |
 | Mainnet deployment / transaction / GPAS | **Not deployed / none / not submitted** |
 
@@ -121,6 +121,8 @@ Rendering reconstructs both queues from stored moves. The index shows at most te
 Mainnet balance was **0 GNOT** and the intended address-based path was absent at the last [read-only preflight](docs/mainnet-preflight.json). Current rates are 1 ugnot per 1,000 gas and 100 ugnot per storage byte. Reusing observed Onyx storage with two 10M-gas transactions projects **737,700 ugnot = 0.7377 GNOT**. **This is not an exact mainnet quote.** A sponsored **1 GNOT** is requested as a buffer; the proposed combined fee/deposit cap is 0.82 GNOT. Exact cost requires an owner-approved private simulation after funding.
 
 [Deployment handoff](docs/DEPLOYMENT.md) · [Funding request draft](docs/FUNDING-REQUEST.md) · [Demo script](docs/DEMO.md) · [DoraHacks materials](docs/SUBMISSION.md) · [Progress](docs/PROGRESS.md).
+
+[Demo MP4 and captions](https://github.com/AdityaKaushal17/TinyTrace/releases/tag/onyx-demo-v1) are hosted free on GitHub Releases. [Release audit](docs/RELEASE.md) separates verified results from pending owner actions.
 
 The [official event page](https://dorahacks.io/hackathon/gnome-tavern/detail), inspected in a real browser, requires mainnet by **18 December 2026, 01:00 UTC / 06:30 IST**. Scheduled GNOT funding batches have ended. No submission or organizer message has been sent.
 

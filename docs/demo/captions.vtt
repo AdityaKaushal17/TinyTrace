@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00.000 --> 00:07.000
+TinyTrace: find the smallest sequence that breaks the program.
+
+00:07.000 --> 00:16.000
+Asha joins. Ben joins. Asha leaves. Cy joins.
+
+00:16.000 --> 00:23.000
+ABAC: Ben and Cy both hold #2. The fixed queue gives Cy #3.
+
+00:23.000 --> 00:29.000
+Inspect the last good state, then the first failure.
+
+00:29.000 --> 00:32.000
+A longer reproduction contains four unnecessary moves.
+
+00:32.000 --> 00:42.000
+AAAAABAC becomes ABAC: 8 to 4 moves, the same failure, 50% smaller.
+
+00:42.000 --> 00:53.000
+Live Onyx testnet replay #1. GPAS passed. Public, no wallet needed.
+
+00:53.000 --> 01:08.000
+The actual downloaded test fails on the original and passes unchanged on the fixed queue.
+
+01:08.000 --> 01:11.000
+Public source and tests: github.com/AdityaKaushal17/TinyTrace
+
+01:11.000 --> 01:15.000
+Find it. Replay it. Prove it. Play without a wallet. Mainnet pending funding.

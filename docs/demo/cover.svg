@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<rect width="1600" height="900" fill="#121217"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#efeee7">
+<g transform="translate(100 66)" stroke="#b9a3ff" stroke-width="4" fill="none"><path d="M6 5v14c0 7 7 7 14 7s18 0 18 12M6 19c0 8 12 8 12 23"/><circle cx="6" cy="5" r="5" fill="#b9a3ff"/><circle cx="18" cy="42" r="5" fill="#b9a3ff"/><circle cx="38" cy="38" r="5" fill="#f29a80" stroke="#f29a80"/></g>
+<text x="162" y="105" font-size="38" font-weight="700">TinyTrace</text>
+<rect x="1100" y="63" width="400" height="54" rx="9" fill="#193128" stroke="#8ddbb5"/><text x="1300" y="97" text-anchor="middle" font-size="19" fill="#8ddbb5" letter-spacing="2">ONYX LIVE · GPAS PASSED</text>
+<text x="100" y="240" font-size="80" font-weight="700" letter-spacing="-3">The Double Ticket</text>
+<text x="100" y="300" font-size="28" fill="#b8b5c1">Find the smallest sequence that breaks the program.</text>
+<text x="100" y="399" font-size="52" font-family="monospace" fill="#b9a3ff">A → B → A → C</text>
+<text x="1080" y="390" font-size="23" fill="#b8b5c1">Play now. No wallet needed.</text>
+<rect x="100" y="450" width="680" height="310" rx="16" fill="#1b1b23" stroke="#f29a80"/>
+<rect x="820" y="450" width="680" height="310" rx="16" fill="#1b1b23" stroke="#8ddbb5"/>
+<text x="134" y="500" font-size="24" fill="#f29a80">ORIGINAL · duplicate ticket</text>
+<text x="854" y="500" font-size="24" fill="#8ddbb5">FIXED · unique tickets</text>
+<g fill="#f1b39c"><rect x="134" y="528" width="290" height="198" rx="12"/><rect x="456" y="528" width="290" height="198" rx="12"/></g>
+<g fill="#c8dfca"><rect x="854" y="528" width="290" height="198" rx="12"/><rect x="1176" y="528" width="290" height="198" rx="12"/></g>
+<g text-anchor="middle" font-size="25" fill="#2b241f"><text x="279" y="568">Ben</text><text x="601" y="568">Cy</text><text x="999" y="568">Ben</text><text x="1321" y="568">Cy</text></g>
+<g stroke="#6a6b62" stroke-dasharray="7 7"><path d="M155 587h248M477 587h248M875 587h248M1197 587h248"/></g>
+<g text-anchor="middle" font-size="88" font-family="monospace" font-weight="700" fill="#2b241f"><text x="279" y="687">#2</text><text x="601" y="687">#2</text><text x="999" y="687">#2</text><text x="1321" y="687">#3</text></g>
+<text x="100" y="817" font-size="24">Public Gno replay. Same regression: FAIL → PASS.</text>
+<text x="100" y="858" font-size="19" fill="#b8b5c1">adityakaushal17.github.io/TinyTrace</text>
+<text x="1500" y="858" text-anchor="end" font-size="18" fill="#b8b5c1">75-second demo · Onyx testnet</text>
+</g></svg>

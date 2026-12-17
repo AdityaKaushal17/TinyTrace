@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-17T22:08:52.458Z",
+  "checkedAt": "2026-12-17T22:22:21.614Z",
   "network": "onyx-1",
   "address": "g1vem5dgv84d0atc6u4ydp6xwpasrcf0lc93a0g7",
   "keyAlias": "tinytrace-deployer-v2",
@@ -77,5 +77,12 @@
     "freshContext": true,
     "walletInstalled": false,
     "screenshot": "docs/screenshots/onyx-public-replay.png"
+  },
+  "nativeActions": {
+    "url": "https://onyx.testnets.gno.land/r/g1vem5dgv84d0atc6u4ydp6xwpasrcf0lc93a0g7/tinytrace$help&func=Verify&trace=ABAC",
+    "anonymousHTTP": 200,
+    "tracePrefilled": "ABAC",
+    "commandContainsABAC": true,
+    "executeClicked": false
   }
 }

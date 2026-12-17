@@ -43,7 +43,7 @@ Adapted the realm and tests to the current Gno toolchain, validated crossing-rea
 
 - **GitHub:** https://github.com/AdityaKaushal17/TinyTrace
 - **Live app:** https://adityakaushal17.github.io/TinyTrace/
-- **Video:** publication in progress; see [demo materials](DEMO.md).
+- **Video:** https://adityakaushal17.github.io/TinyTrace/demo.html — [MP4 download](https://github.com/AdityaKaushal17/TinyTrace/releases/download/onyx-demo-v1/TinyTrace-demo.mp4), [narration/captions/evidence](DEMO.md).
 - **Testnet deployment:** https://onyx.testnets.gno.land/r/g1vem5dgv84d0atc6u4ydp6xwpasrcf0lc93a0g7/tinytrace
 - **Verified replay:** https://onyx.testnets.gno.land/r/g1vem5dgv84d0atc6u4ydp6xwpasrcf0lc93a0g7/tinytrace:1
 - **Realm path:** `gno.land/r/g1vem5dgv84d0atc6u4ydp6xwpasrcf0lc93a0g7/tinytrace`

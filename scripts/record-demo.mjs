@@ -46,9 +46,11 @@ try{
  const results=resolve(root,'.cache/demo/results.html');writeFileSync(results,html);await page.goto('file://'+results);
  await caption('The actual downloaded test fails on the original and passes unchanged on the fixed queue.');
  await at(68);await page.goto('https://github.com/AdityaKaushal17/TinyTrace');await caption('Public source and tests · github.com/AdityaKaushal17/TinyTrace');
- await at(71);await page.goto('https://adityakaushal17.github.io/TinyTrace/?trace=ABAC');await caption('Find it. Replay it. Prove it. · Play TinyTrace without a wallet · Mainnet pending funding');
+ await at(71);await page.goto('https://adityakaushal17.github.io/TinyTrace/?trace=ABAC');
+ assert.equal(await page.locator('#network-label').innerText(),'Onyx · testnet');
+ await caption('Find it. Replay it. Prove it. · Play TinyTrace without a wallet · Mainnet pending funding');
  await at(75);await context.close();
- const raw=await video.path(),out=resolve(root,'docs/demo/tinytrace-75s.webm');
+ const raw=await video.path(),out=resolve(root,'.cache/demo/tinytrace-75s.webm');
  const ffmpeg=resolve(process.env.PLAYWRIGHT_BROWSERS_PATH,'ffmpeg-1013',process.platform==='darwin'?'ffmpeg-mac':'ffmpeg-linux');
  const trimmed=spawnSync(ffmpeg,['-y','-i',raw,'-t','75','-c','copy',out],{encoding:'utf8'});
  if(trimmed.status!==0)copyFileSync(raw,out);
@@ -58,5 +60,5 @@ try{
  const probe=spawnSync(process.env.FFPROBE||'ffprobe',['-v','error','-show_entries','format=duration,size:stream=codec_name,width,height,pix_fmt','-of','json',mp4],{encoding:'utf8'});assert.equal(probe.status,0,probe.stderr);
  const media=JSON.parse(probe.stdout);assert.ok(Number(media.format.duration)>=60&&Number(media.format.duration)<=75.1);
  writeFileSync(resolve(root,'docs/demo/recording.json'),JSON.stringify({recordedAt:new Date().toISOString(),file:'TinyTrace-demo.mp4',targetSeconds:75,media,trimmed:trimmed.status===0,source:'real Chromium interactions, actual downloaded ZIP and Gno output',audio:'none; burned-in captions and narration script supplied',playgroundSource:'current local site; closing shot is the public GitHub Pages site',replayNetwork:'onyx-1',replayURL:onyx.replayURL,verificationTx:onyx.verification.hash,onyx:'live; GPAS passed; replay #1',mainnet:'not deployed; pending sponsored funds and approval',regressionTestSHA256:evidence.testSHA256},null,2)+'\n');
- console.log('Recorded docs/demo/tinytrace-75s.webm with actual browser/Gno evidence.');
+ console.log('Recorded docs/demo/TinyTrace-demo.mp4 with actual browser/Gno evidence.');
 }finally{await browser?.close();server.kill('SIGTERM');}

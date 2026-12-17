@@ -2,7 +2,9 @@
 
 The demo records real browser interactions, the **live Onyx replay**, and actual Gno output from the ZIP downloaded during recording. It has burned-in captions; the narration below is supplied separately. Mainnet remains pending sponsored funding and approval.
 
-Public video publication and final playback verification are in progress. [Recording provenance](demo/recording.json) identifies the network, transaction, regression hash and actual media properties.
+[Watch online](https://adityakaushal17.github.io/TinyTrace/demo.html) · [Download MP4](https://github.com/AdityaKaushal17/TinyTrace/releases/download/onyx-demo-v1/TinyTrace-demo.mp4) · [Public release](https://github.com/AdityaKaushal17/TinyTrace/releases/tag/onyx-demo-v1).
+
+[Recording and playback evidence](demo/recording.json) identifies the network, transaction, unchanged regression hash, actual duration and decoded frames. Chromium playback and seeking at 20, 46, 61 and 73 seconds passed. The delivery is approximately 75 seconds, 1920×1080 H.264/yuv420p MP4. The 16:9 [cover](demo/cover.png), [captions](demo/captions.vtt), [duplicate screenshot](screenshots/demo-duplicate.png), [Onyx screenshot](screenshots/demo-onyx.png) and [regression screenshot](screenshots/demo-regression.png) are included.
 
 | Time | Screen | Narration |
 | --- | --- | --- |
@@ -23,6 +25,7 @@ To reproduce with free installed tooling:
 source scripts/env.sh
 # Install Chromium as documented in README; FFmpeg and ffprobe must be available.
 FFMPEG=/opt/homebrew/bin/ffmpeg FFPROBE=/opt/homebrew/bin/ffprobe node scripts/record-demo.mjs
+node scripts/verify-demo.mjs
 ```
 
 FFmpeg was installed through Homebrew at no monetary cost. The output is H.264/yuv420p MP4 at 1920×1080, with fast-start metadata. WebM is an intermediate recording; the MP4 is the delivery format.

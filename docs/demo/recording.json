@@ -1,5 +1,5 @@
 {
-  "recordedAt": "2026-12-17T22:04:00.051Z",
+  "recordedAt": "2026-12-17T22:29:48.248Z",
   "file": "TinyTrace-demo.mp4",
   "targetSeconds": 75,
   "media": {
@@ -13,7 +13,7 @@
     ],
     "format": {
       "duration": "74.880000",
-      "size": "1830013"
+      "size": "1872811"
     }
   },
   "trimmed": true,
@@ -25,5 +25,21 @@
   "verificationTx": "ZjyTVfQmzM5pqW3kJOov6ozXZgKHF4O81H+4LtebMvY=",
   "onyx": "live; GPAS passed; replay #1",
   "mainnet": "not deployed; pending sponsored funds and approval",
-  "regressionTestSHA256": "ea14286283970d7d7aba97164c8d5c9d210e8e1d56f1fa6012d572eb1d1d3791"
+  "regressionTestSHA256": "ea14286283970d7d7aba97164c8d5c9d210e8e1d56f1fa6012d572eb1d1d3791",
+  "playbackVerification": {
+    "checkedAt": "2026-12-17T22:29:51.018Z",
+    "browser": "160.0.8195.19",
+    "played": true,
+    "seekedSeconds": [
+      20,
+      46,
+      61,
+      73
+    ],
+    "duration": 74.88,
+    "width": 1920,
+    "height": 1080,
+    "error": null,
+    "decodedFrames": 233
+  }
 }

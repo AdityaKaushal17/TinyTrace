@@ -52,9 +52,14 @@ try{
  await expect(page.getByRole('row',{name:'Ben #2 #2',exact:true})).toBeVisible();
  mkdirSync(resolve(root,'docs/screenshots'),{recursive:true});
  await page.screenshot({path:resolve(root,'docs/screenshots/onyx-public-replay.png'),fullPage:true});
+ const actionsURL=webURL+'$help&func=Verify&trace=ABAC';
+ assert.equal((await page.goto(actionsURL)).status(),200);
+ await expect(page.getByRole('textbox',{name:'trace',exact:true})).toHaveValue('ABAC');
+ await expect(page.locator('code').filter({hasText:'gnokey maketx call'})).toContainText("-args $'ABAC'");
  const result={checkedAt:new Date().toISOString(),network:'onyx-1',address,keyAlias:'tinytrace-deployer-v2',realmPath,webURL,replayId,replayURL,trace:'ABAC',sourceSHA256,sourceMatches:true,package:JSON.parse(metadata.value),deployment,verification,
    gpas:{url:gpasURL,status:cells[1],verdictAt:cells[2],mode:document.querySelector('.mode strong')?.textContent},balance,account,
-   replay:{...replay,anonymousHTTP:200,browser:await browser.version(),freshContext:true,walletInstalled:false,screenshot:'docs/screenshots/onyx-public-replay.png'}};
+   replay:{...replay,anonymousHTTP:200,browser:await browser.version(),freshContext:true,walletInstalled:false,screenshot:'docs/screenshots/onyx-public-replay.png'},
+   nativeActions:{url:actionsURL,anonymousHTTP:200,tracePrefilled:'ABAC',commandContainsABAC:true,executeClicked:false}};
  writeFileSync(resolve(root,'docs/onyx-verification.json'),JSON.stringify(result,null,2)+'\n');
  console.log(JSON.stringify({status:'PASS',replayURL,verification,gpas:result.gpas,balance:balance.value,account:account.value,sourceMatches:true},null,2));
 }finally{await browser.close();}
