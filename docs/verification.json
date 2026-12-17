@@ -1,28 +1,28 @@
 {
-  "checkedAt": "2026-12-16T06:25:06.721Z",
+  "checkedAt": "2026-12-17T16:59:39.821Z",
   "network": "dev",
   "toolchain": "v1.9.0",
   "realmPath": "gno.land/r/demo/tinytrace",
   "valid": {
     "trace": "ABAC",
     "replayId": 1,
-    "hash": "FI+LrQGgEHjnFlbXUjUoBfPy3o1BT2MdWUeYrOQRdKI=",
-    "height": 7,
+    "hash": "ldINRoqX6PqD2yhcxQA9w3vOiETguNQO15DQNhcHxmc=",
+    "height": 3,
     "exitCode": 0
   },
   "repeated": {
     "sameId": true,
     "newRecords": 0,
     "unchangedStorage": true,
-    "hash": "tmDdCT+UQAY52pJDAatEUIpJeTh3bo8TGmIM7Qww2ug=",
-    "height": 9,
+    "hash": "fCm7mE/PEtNKLWCV1Bkg6937k+yHMeIHDS9CeS7tzAM=",
+    "height": 5,
     "exitCode": 0
   },
   "rejected": {
     "trace": "ABA",
     "reason": "trace has no duplicate ticket",
-    "hash": "ysgJHeC54oRg4fSTwZzAjdcF/kmXWa0YRhFZ6tOoil8=",
-    "height": 11,
+    "hash": "T+ruQbI4iSQRJtJs05qv1uRZwG4eIBwQcsjqG1pLOiQ=",
+    "height": 7,
     "exitCode": 1
   },
   "trailingRejected": "ABACA",
@@ -30,11 +30,6 @@
   "anonymousHTTPStatus": 200,
   "nativeActionsPrefill": true,
   "sourceSHA256": "89471e136d6f4b8019978aa5bcce309fb7a388dab412299c1f9a579891bae26a",
-  "onyx": {
-    "status": "blocked: no deployer selected/funded",
-    "transaction": null,
-    "replayURL": null,
-    "gpas": "not submitted"
-  },
-  "browserVisualQA": "not verified: browser automation failed during startup due to host permissions"
+  "browserVisualQA": "See docs/browser-verification.json for separately executed browser checks",
+  "onyxEvidence": "See docs/onyx-verification.json; this report covers the disposable local chain only"
 }

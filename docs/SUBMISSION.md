@@ -1,38 +1,64 @@
-# TinyTrace — submission draft
+Mainnet deployment link: **PENDING — not deployed; sponsored funding and owner approval required.**
 
-**Mainnet realm / package path:** PENDING — not deployed.
+Mainnet realm or package path: **PENDING — reserved intention only: `gno.land/r/g1vem5dgv84d0atc6u4ydp6xwpasrcf0lc93a0g7/tinytrace`. No mainnet package exists at the last check.**
 
-**Mainnet verification transaction:** PENDING — no transaction signed or broadcast.
+# TinyTrace
 
-**Website:** https://adityakaushal17.github.io/TinyTrace/ — published, anonymous HTTP 200.
+**Tagline:** Find the smallest sequence that breaks the program.
 
-**Repository:** https://github.com/AdityaKaushal17/TinyTrace — public, main branch pushed.
+**Short description:** TinyTrace turns a bug report into a playable proof. In Double Ticket, discover a duplicate ticket, compare the fix, minimize the trace, read an independently verified Gno replay, and download an unchanged regression test that fails before the fix and passes afterward. Play immediately without a wallet.
 
-**Onyx replay:** PENDING — requires the owner's deployer and free faucet tokens.
+## Problem
 
-## Project description
+A bug report often describes a symptom without a small, reproducible sequence. Developers need to identify the first incorrect transition and preserve it as a test. Static explanations make this harder to see.
 
-TinyTrace turns debugging into a small, playable experiment. In Double Ticket, players send the same moves to two queue implementations and discover a duplicate ticket in four moves. The time-travel debugger reveals the first incorrect transition; bounded subsequence minimization reduces a reproduction; a downloadable package turns it into a real Gno regression test that fails before the fix and passes afterward.
+## Solution
 
-The blockchain contribution is independently checkable computation. TinyTrace's Gno realm replays the submitted moves instead of trusting browser state. It accepts only traces ending exactly at their first failure, deduplicates repeat submissions, and renders a public replay with the moves and both final queues. Playing, sharing previews and reading records need no wallet. Signing is limited to recording a trace through native gnoweb Actions.
+Send the same guest movements to two queues. `ABAC` makes Ben and Cy both hold ticket #2 in the original; the fixed queue gives Cy #3. Scrub the history, branch, undo, restart, minimize a longer trace, and export a self-contained regression ZIP. The public replay shows the exact moves and both results.
 
-The application is plain HTML, CSS and JavaScript, with no paid backend. Its dark workspace supports keyboard moves, mobile layouts and reduced motion. Verification includes actual Gno tests, exhaustive bounded JavaScript traces, frontend DOM interactions, anonymous local gnoweb reads and executing the exported ZIP with unchanged regression tests.
+## Technical implementation and why Gno
 
-## Evidence currently available
+The frontend uses plain HTML, CSS and JavaScript. Gno provides an independent deterministic verifier and persistent replay IDs. The realm accepts one to eight uppercase A/B/C moves only when the final move creates the first duplicate. It rejects malformed inputs, non-failures and extra moves; repeated accepted traces return the same ID. No browser-supplied result is trusted. `Render` exposes public wallet-free replays, and native gnoweb Actions handles submission.
 
-- Four Gno tests pass with v1.9.0 and Onyx's v1.9.0-rc.2 compiler.
-- Thirteen frontend/engine tests pass; 9,841 bounded sequences are explored.
-- ABAC accepted on the local chain; repeated ABAC returns the same ID without new storage; ABA and trailing actions rejected.
-- Local replay read without authentication: HTTP 200, including a fresh Chromium browser context.
-- Chromium controls, sharing, actual download, and 1440/1280/768/390-pixel layouts pass without overflow or console errors.
-- GitHub-hosted Gno/frontend/regression/local-chain CI passed; GitHub Pages deployed.
-- The actual exported ZIP was extracted; the original failed the invariant, and the fixed implementation passed the identical test.
-- [Receipts and source hash](verification.json), [regression output](regression.json), [75-second demo](DEMO.md).
+## Innovation
 
-## Before submitting
+A puzzle, a time-travel debugger, bounded exhaustive minimization and a runnable regression form one short workflow. The output includes independently checkable blockchain evidence and a test whose bytes do not change between buggy and fixed implementations. `AAAAABAC → ABAC` removes 50% of the moves; `CCABAC → ABAC` also works.
 
-Complete the real Onyx deployment/activation. Mainnet still requires funding and explicit approval. Fill the two mainnet fields above only from successful receipts and working public pages. Public repository visibility, Pages deployment and mobile/desktop browser behavior are verified. Actual wallet cancellation/signing still needs an owner-controlled wallet.
+## Challenges overcome
 
-The deadline supplied in the brief is **18 December 2026, 01:00 UTC** (**06:30 IST**). The official [DoraHacks event page](https://dorahacks.io/hackathon/gnome-tavern/detail) returned HTTP 405 to automated reads, so its current competition requirements and required submission fields were **not independently confirmed**. Review that page in a normal browser before submitting. The two mainnet fields above reflect the owner's brief, not a fabricated confirmation from the competition page.
+Adapted the realm and tests to the current Gno toolchain, validated crossing-realm panic handling, separated local previews from chain evidence, verified parked/live package status and GPAS, tested the actual exported ZIP, and added desktop/mobile browser checks. Owner-controlled private signing deployed the replacement wallet safely. FFmpeg was installed free to produce the actual demo MP4.
 
-The owner-provided judging weights are technical execution 40%, user experience 20%, creativity 20%, and documentation/demo 20%. These are recorded from the brief; the event page remains the authority. No DoraHacks submission has been made.
+## Testing evidence
+
+- Four Gno tests; format and lint pass with v1.9.0. Tests also passed with v1.9.0-rc.2.
+- Thirteen frontend/engine tests pass.
+- Actual Gno and browser ticket states match for all 9,841 traces of length 0–8; all 40 traces shorter than four moves are non-failing.
+- Local ABAC accepted; duplicate submission returns the same ID; ABA and ABACA rejected without new state.
+- Onyx transaction and source verified independently; GPAS passed; anonymous fresh Chromium reads replay #1.
+- Real browser controls, sharing, download, RPC-error recovery and 1440/1280/768/390/360-pixel layouts pass.
+- Actual downloaded regression: original fails, fixed passes with byte-identical test files.
+- Public CI and GitHub Pages; evidence and screenshots in the repository.
+
+## Links
+
+- **GitHub:** https://github.com/AdityaKaushal17/TinyTrace
+- **Live app:** https://adityakaushal17.github.io/TinyTrace/
+- **Video:** publication in progress; see [demo materials](DEMO.md).
+- **Testnet deployment:** https://onyx.testnets.gno.land/r/g1vem5dgv84d0atc6u4ydp6xwpasrcf0lc93a0g7/tinytrace
+- **Verified replay:** https://onyx.testnets.gno.land/r/g1vem5dgv84d0atc6u4ydp6xwpasrcf0lc93a0g7/tinytrace:1
+- **Realm path:** `gno.land/r/g1vem5dgv84d0atc6u4ydp6xwpasrcf0lc93a0g7/tinytrace`
+- **Verification tx:** `ZjyTVfQmzM5pqW3kJOov6ozXZgKHF4O81H+4LtebMvY=`, Onyx height **1928431**, returned ID **1**.
+- **GPAS:** [passed](https://gpas.onyx.testnets.gno.land/?path=gno.land%2Fr%2Fg1vem5dgv84d0atc6u4ydp6xwpasrcf0lc93a0g7%2Ftinytrace).
+- **Mainnet:** not deployed, no transaction, no GPAS submission. [Funding handoff](DEPLOYMENT.md).
+
+## Future development
+
+Secure sponsored mainnet funding and approval, deploy the reviewed source, then consider additional debugging challenges. No second challenge, leaderboard or separate CLI is claimed as shipped.
+
+## Submission check
+
+The [official event page](https://dorahacks.io/hackathon/gnome-tavern/detail) was successfully inspected in a real browser on 17 December 2026. It requires both testnet and mainnet deployment, public source, a genuine Gno component, README and demo video. The exact two mainnet fields above must appear at the top of Details. Replace them only after real deployment; the current pending fields do not satisfy the mainnet requirement.
+
+Deadline: **18 December 2026, 01:00 UTC / 06:30 IST**. The second/final scheduled funding cutoff was 16 December, 01:00 UTC; no further scheduled batches are promised. Later builds must arrange their own funding. Judging weights confirmed: technical quality 40%, user appeal 20%, creativity 20%, docs/demo 20%.
+
+No hackathon form has been submitted and no message has been sent on the owner's behalf. The owner must review the current rules, eligibility and final materials and submit personally. No prize eligibility is claimed while mainnet is missing.

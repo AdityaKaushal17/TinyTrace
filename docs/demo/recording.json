@@ -1,0 +1,29 @@
+{
+  "recordedAt": "2026-12-17T22:04:00.051Z",
+  "file": "TinyTrace-demo.mp4",
+  "targetSeconds": 75,
+  "media": {
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "pix_fmt": "yuv420p"
+      }
+    ],
+    "format": {
+      "duration": "74.880000",
+      "size": "1830013"
+    }
+  },
+  "trimmed": true,
+  "source": "real Chromium interactions, actual downloaded ZIP and Gno output",
+  "audio": "none; burned-in captions and narration script supplied",
+  "playgroundSource": "current local site; closing shot is the public GitHub Pages site",
+  "replayNetwork": "onyx-1",
+  "replayURL": "https://onyx.testnets.gno.land/r/g1vem5dgv84d0atc6u4ydp6xwpasrcf0lc93a0g7/tinytrace:1",
+  "verificationTx": "ZjyTVfQmzM5pqW3kJOov6ozXZgKHF4O81H+4LtebMvY=",
+  "onyx": "live; GPAS passed; replay #1",
+  "mainnet": "not deployed; pending sponsored funds and approval",
+  "regressionTestSHA256": "ea14286283970d7d7aba97164c8d5c9d210e8e1d56f1fa6012d572eb1d1d3791"
+}

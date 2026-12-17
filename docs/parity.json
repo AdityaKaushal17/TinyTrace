@@ -1,0 +1,13 @@
+{
+  "checkedAt": "2026-12-17T16:51:46.103Z",
+  "toolchain": "v1.9.0",
+  "nonemptyTraces": 9840,
+  "emptyTrace": true,
+  "compared": [
+    "first duplicate position",
+    "all original tickets at stopping point",
+    "all fixed tickets at stopping point"
+  ],
+  "result": "PASS",
+  "output": "=== RUN   TestBrowserParity\n--- PASS: TestBrowserParity (0.63s)\n--- GAS:  1669864358\nok      . \t1.37s\n"
+}

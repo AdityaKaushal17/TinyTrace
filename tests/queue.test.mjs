@@ -28,6 +28,8 @@ test('malformed and excessive input, including trailing newline, is rejected',()
 });
 test('minimization finds the minimum-length failing subsequence',()=>{
  assert.equal(minimize('AAAAABAC'),'ABAC');assert.equal(minimize('ABAC'),'ABAC');assert.throws(()=>minimize('ABA'));
+ assert.equal(simulate('CCABAC').firstDuplicate,6);
+ assert.deepEqual(queue.minimizeResult('CCABAC'),{trace:'ABAC',kept:[3,4,5,6],removed:[1,2]});
 });
 test('shared URL reconstructs state under a GitHub Pages subpath and rejects malformed parameters',()=>{
  assert.equal(sharedTrace('https://adityakaushal17.github.io/TinyTrace/?challenge=double-ticket-v1&trace=ABAC'),'ABAC');

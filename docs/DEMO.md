@@ -1,17 +1,32 @@
-# 75-second demo — verified local version
+# TinyTrace — 75-second demo
 
-Use the running site, a terminal at the repository root, and gnoweb replay #1. Run `node scripts/check-local.mjs` before recording to recreate the verified record after a node restart. No wallet is needed for the demonstration below.
+The demo records real browser interactions, the **live Onyx replay**, and actual Gno output from the ZIP downloaded during recording. It has burned-in captions; the narration below is supplied separately. Mainnet remains pending sponsored funding and approval.
 
-| Time | Show | Say |
+Public video publication and final playback verification are in progress. [Recording provenance](demo/recording.json) identifies the network, transaction, regression hash and actual media properties.
+
+| Time | Screen | Narration |
 | --- | --- | --- |
-| 0–8s | Playground, both empty queues | “I can reproduce a programming bug in four moves, verify it on-chain, and turn it into a regression test. This is TinyTrace.” |
-| 8–23s | Click Asha, Ben, Asha, Cy | “Asha joins. Ben joins. Asha leaves. Cy joins. Ben and Cy now both hold ticket two. The fixed implementation gives Cy ticket three.” |
-| 23–34s | Scrub to move 3, then move 4; show the code difference | “The timeline isolates the first incorrect transition. Counting active guests reuses a live number; counting every issued ticket fixes it.” |
-| 34–43s | Click Minimize trace | “ABAC is already minimal. The minimizer checks subsequences, and our exhaustive tests independently prove that no shorter trace fails.” |
-| 43–55s | Open Read verified local replay | “This record is verified on the local Gno chain. The realm independently replays the moves, rejects incomplete or extra moves, and publishes this page without a wallet.” |
-| 55–70s | Download ZIP; run `node scripts/check-regression.mjs` in the terminal | “The downloaded package contains original and fixed queues with byte-identical tests. Here the original fails on the duplicate. The fixed queue passes the same test.” |
-| 70–75s | Return to the two queues | “A small trace becomes a reproducible, independently checked explanation of the bug.” |
+| 0–7s | Empty playground | “What if a bug report came with the smallest playable proof? This is TinyTrace.” |
+| 7–23s | Asha, Ben, Asha, Cy; original and fixed queues | “Asha joins. Ben joins. Asha leaves. Cy joins. Ben and Cy both hold ticket two. The fixed queue gives Cy ticket three.” |
+| 23–29s | Step backward and forward | “Step back to the last good state, then inspect the first failure.” |
+| 29–42s | Eight-move example, minimization comparison | “This longer reproduction contains unnecessary moves. The minimizer checks subsequences, shortest first. Eight moves become four, preserving the failure.” |
+| 42–53s | Actual public Onyx replay #1 | “Gno independently replayed ABAC. This is the live Onyx testnet record. GPAS passed. Anyone can read it without a wallet.” |
+| 53–68s | ZIP download; actual original/fixed test output | “The downloaded package contains byte-identical regression tests. This real run fails on the original and passes on the fixed queue. The test never changes.” |
+| 68–71s | Public GitHub repository | “The code and reproducible checks are public.” |
+| 71–75s | Live public playground | “Find it. Replay it. Prove it. Play TinyTrace without a wallet.” |
 
-**Actually verified:** four-move failure, fixed tickets, timeline DOM interactions, minimization, local Gno transactions, anonymous replay HTTP read, and the generated ZIP's real fail/pass tests.
+The regression results panel displays captured output from `gno test -v .`; it does not imitate a terminal or fabricate results. The playground scenes use the current local site; the closing scene opens the public website. The Onyx scene always uses its real HTTPS replay URL. No wallet, password or recovery information is recorded.
 
-**Not verified:** hosted site, Onyx/mainnet transactions, actual browser wallet signing, mobile/desktop screenshots. Do not call the current record a testnet or mainnet record. After Onyx deployment and anonymous replay verification succeed, replace the 43–55s wording with “This record is verified on Onyx testnet” and use its actual public URL. Only use “mainnet” after a separately approved and verified mainnet deployment.
+To reproduce with free installed tooling:
+
+```sh
+source scripts/env.sh
+# Install Chromium as documented in README; FFmpeg and ffprobe must be available.
+FFMPEG=/opt/homebrew/bin/ffmpeg FFPROBE=/opt/homebrew/bin/ffprobe node scripts/record-demo.mjs
+```
+
+FFmpeg was installed through Homebrew at no monetary cost. The output is H.264/yuv420p MP4 at 1920×1080, with fast-start metadata. WebM is an intermediate recording; the MP4 is the delivery format.
+
+**Verified:** original/fixed ABAC result; Gno acceptance/rejection/idempotence locally; independent Gno/browser parity; live Onyx deployment, source equality, GPAS and anonymous replay; real downloads and unchanged regression fail/pass; responsive controls.
+
+**Not verified:** mainnet deployment, mainnet GPAS, browser wallet signing/cancellation. The owner successfully signed Onyx using gnokey privately.

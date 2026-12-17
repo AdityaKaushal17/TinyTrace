@@ -18,12 +18,22 @@ if(operation==='status') {
  console.log('GPAS:',cfg.gpasURL,'\nRealm:',cfg.webURL);process.exit(r.status??1);
 }
 if(!keyName)throw Error('Supply the local key name; never a password or private key.');
+if(keyName === 'tinytrace-deployer' || keyName !== cfg.keyAlias)throw Error('Only the approved replacement key alias is allowed.');
 const keys=spawnSync(binary,['list'],{encoding:'utf8'});
 if(keys.status!==0)throw Error('Cannot read the local public key list.');
-const entry=keys.stdout.split('\n').find(line=>line.includes(`* ${keyName} (`));
+const entry=keys.stdout.split('\n').find(line=>line.includes(`. ${keyName} (`));
 if(!entry || !entry.includes(cfg.address))throw Error('Selected key does not match the reviewed deployer address.');
 const live=await (await fetch(cfg.rpc+'/status')).json();
 if(live.result?.node_info?.network!=='onyx-1')throw Error('Remote chain identity mismatch.');
+if(['simulate','deploy','unsigned'].includes(operation)) {
+ const url=new URL(cfg.rpc+'/abci_query');url.searchParams.set('path','"vm/qpkgmeta_json"');url.searchParams.set('data','0x'+Buffer.from(cfg.realmPath).toString('hex'));
+ const response=await fetch(url);if(!response.ok)throw Error('Package-conflict preflight failed: RPC unavailable.');
+ const payload=await response.json(), base=payload.result?.response?.ResponseBase;
+ if(!base)throw Error('Unexpected RPC response during package-conflict preflight.');
+ if(base.Error)throw Error('Package metadata preflight failed: '+JSON.stringify(base.Error));
+ const metadata=JSON.parse(Buffer.from(base.Data,'base64').toString());
+ if(metadata.status!=='absent')throw Error('This path is already submitted ('+metadata.status+'). Verify its source/GPAS status instead of redeploying.');
+}
 const fees=['-gas-wanted','10000000','-gas-fee','100000ugnot','-max-deposit','10000000ugnot'];
 const args=operation==='verify'?['maketx','call','-pkgpath',cfg.realmPath,'-func','Verify','-args','ABAC']:['maketx','addpkg','-pkgpath',cfg.realmPath,'-pkgdir',dir];
 args.push(...fees,'-chainid','onyx-1','-remote',cfg.rpc);

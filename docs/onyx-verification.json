@@ -1,0 +1,81 @@
+{
+  "checkedAt": "2026-12-17T22:08:52.458Z",
+  "network": "onyx-1",
+  "address": "g1vem5dgv84d0atc6u4ydp6xwpasrcf0lc93a0g7",
+  "keyAlias": "tinytrace-deployer-v2",
+  "realmPath": "gno.land/r/g1vem5dgv84d0atc6u4ydp6xwpasrcf0lc93a0g7/tinytrace",
+  "webURL": "https://onyx.testnets.gno.land/r/g1vem5dgv84d0atc6u4ydp6xwpasrcf0lc93a0g7/tinytrace",
+  "replayId": 1,
+  "replayURL": "https://onyx.testnets.gno.land/r/g1vem5dgv84d0atc6u4ydp6xwpasrcf0lc93a0g7/tinytrace:1",
+  "trace": "ABAC",
+  "sourceSHA256": "89471e136d6f4b8019978aa5bcce309fb7a388dab412299c1f9a579891bae26a",
+  "sourceMatches": true,
+  "package": {
+    "path": "gno.land/r/g1vem5dgv84d0atc6u4ydp6xwpasrcf0lc93a0g7/tinytrace",
+    "status": "live",
+    "creator": "g1vem5dgv84d0atc6u4ydp6xwpasrcf0lc93a0g7",
+    "height": 1928374,
+    "max_deposit": "10000000ugnot"
+  },
+  "deployment": {
+    "hash": "q7SgS65iBK543fXt7Nps9QCKwLb4SuuNvcGzxeSZvi0=",
+    "hashHex": "ABB4A04BAE6204AE78DDF5EDECDA6CF5008AC0B6F84AEB8DBDC1B3C5E499BE2D",
+    "height": 1928374,
+    "index": 3,
+    "time": "2026-12-17T16:41:08.938217469Z",
+    "blockURL": "https://rpc.onyx.testnets.gno.land:443/block?height=1928374",
+    "resultURL": "https://rpc.onyx.testnets.gno.land:443/block_results?height=1928374",
+    "gasWanted": 10000000,
+    "gasUsed": 8327618,
+    "output": "",
+    "events": null,
+    "log": "msg:0,success:true,log:,events:[]"
+  },
+  "verification": {
+    "hash": "ZjyTVfQmzM5pqW3kJOov6ozXZgKHF4O81H+4LtebMvY=",
+    "hashHex": "663C9355F426CCCE69A96DE424EA2FEA8CD76602871783BCD47FB82ED79B32F6",
+    "height": 1928431,
+    "index": 0,
+    "time": "2026-12-17T16:44:39.228227906Z",
+    "blockURL": "https://rpc.onyx.testnets.gno.land:443/block?height=1928431",
+    "resultURL": "https://rpc.onyx.testnets.gno.land:443/block_results?height=1928431",
+    "gasWanted": 10000000,
+    "gasUsed": 2258139,
+    "output": "(1 int)\n\n",
+    "events": [
+      {
+        "@type": "/tm.StorageDepositEvent",
+        "bytes_delta": "501",
+        "fee_delta": "50100ugnot",
+        "pkg_path": "gno.land/r/g1vem5dgv84d0atc6u4ydp6xwpasrcf0lc93a0g7/tinytrace"
+      }
+    ],
+    "log": "msg:0,success:true,log:,events:[]"
+  },
+  "gpas": {
+    "url": "https://gpas.onyx.testnets.gno.land/?path=gno.land%2Fr%2Fg1vem5dgv84d0atc6u4ydp6xwpasrcf0lc93a0g7%2Ftinytrace",
+    "status": "passed",
+    "verdictAt": "2026-12-17T19:47:39Z",
+    "mode": "automatic"
+  },
+  "balance": {
+    "value": "\"199082300ugnot\"",
+    "height": "0",
+    "url": "https://rpc.onyx.testnets.gno.land/abci_query?path=%22bank%2Fbalances%2Fg1vem5dgv84d0atc6u4ydp6xwpasrcf0lc93a0g7%22&data=0x"
+  },
+  "account": {
+    "value": "{\n  \"BaseAccount\": {\n    \"address\": \"g1vem5dgv84d0atc6u4ydp6xwpasrcf0lc93a0g7\",\n    \"coins\": \"199082300ugnot\",\n    \"public_key\": {\n      \"@type\": \"/tm.PubKeySecp256k1\",\n      \"value\": \"AqPozg07Hfcffri9Mdu4G2mBgMV+5M1aS7xffTSPJEgs\"\n    },\n    \"account_number\": \"11357\",\n    \"sequence\": \"2\"\n  },\n  \"attributes\": \"0\"\n}",
+    "height": "0",
+    "url": "https://rpc.onyx.testnets.gno.land/abci_query?path=%22auth%2Faccounts%2Fg1vem5dgv84d0atc6u4ydp6xwpasrcf0lc93a0g7%22&data=0x"
+  },
+  "replay": {
+    "value": "# Verified Double Ticket replay #1\n\nMoves: **`ABAC`**\n\nAccepted by the realm: the **first duplicate is on the final move**, move 4.\n\n1. Asha joins\n2. Ben joins\n3. Asha leaves\n4. Cy joins\n\n## Final queues\n\n| Guest | Original | Fixed |\n| --- | --- | --- |\n| Asha | Not in queue | Not in queue |\n| Ben | #2 | #2 |\n| Cy | #2 | #3 |\n\n**Original:** duplicate #2.\n\n**Fixed:** all active tickets are unique. A monotonically increasing counter never reuses a ticket.\n\nThis is a public, read-only replay of a recorded trace. No wallet is needed to read it.",
+    "height": "0",
+    "url": "https://rpc.onyx.testnets.gno.land/abci_query?path=%22vm%2Fqrender%22&data=0x676e6f2e6c616e642f722f673176656d3564677638346430617463367534796470367877706173726366306c633933613067372f74696e7974726163653a31",
+    "anonymousHTTP": 200,
+    "browser": "160.0.8195.19",
+    "freshContext": true,
+    "walletInstalled": false,
+    "screenshot": "docs/screenshots/onyx-public-replay.png"
+  }
+}

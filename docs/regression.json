@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-17T00:20:51.945Z",
+  "checkedAt": "2026-12-17T22:03:32.217Z",
   "trace": "ABAC",
   "archiveValidated": true,
   "archiveSource": "actual browser download",
@@ -7,10 +7,10 @@
   "identicalTests": true,
   "original": {
     "exitCode": 1,
-    "output": "=== RUN   TestUniqueTickets\nduplicate active ticket for ABAC\n--- FAIL: TestUniqueTickets (0.00s)\n--- GAS:  493486\nfailed: \"TestUniqueTickets\"\nFAIL    . \t1.26s\nFAIL\nFAIL: 0 build errors, 1 test errors\n"
+    "output": "=== RUN   TestUniqueTickets\nduplicate active ticket for ABAC\n--- FAIL: TestUniqueTickets (0.00s)\n--- GAS:  493486\nfailed: \"TestUniqueTickets\"\nFAIL    . \t0.78s\nFAIL\nFAIL: 0 build errors, 1 test errors\n"
   },
   "fixed": {
     "exitCode": 0,
-    "output": "=== RUN   TestUniqueTickets\n--- PASS: TestUniqueTickets (0.00s)\n--- GAS:  384972\nok      . \t0.66s\n"
+    "output": "=== RUN   TestUniqueTickets\n--- PASS: TestUniqueTickets (0.00s)\n--- GAS:  384972\nok      . \t0.93s\n"
   }
 }

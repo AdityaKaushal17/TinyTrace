@@ -1,99 +1,89 @@
 # Deployment handoff
 
-Status on 17 December 2026: local end-to-end verified; Onyx and mainnet **not deployed**. The default user keyring was empty. No public deployer address has been provided. No money has been spent and no mainnet transaction has been signed.
+Onyx is **deployed, live, GPAS passed, ABAC replay #1 verified**. Mainnet is **not deployed or authorized**. All wallet signing is performed privately by the owner.
 
-## Verified network facts
+## Approved identity
 
-| Target | Chain | RPC | Version observed |
+- Public address: `g1vem5dgv84d0atc6u4ydp6xwpasrcf0lc93a0g7`
+- Key alias: **`tinytrace-deployer-v2`**
+- Realm path on either network: `gno.land/r/g1vem5dgv84d0atc6u4ydp6xwpasrcf0lc93a0g7/tinytrace`
+- Source SHA-256: `89471e136d6f4b8019978aa5bcce309fb7a388dab412299c1f9a579891bae26a`
+
+The original `tinytrace-deployer` is compromised and revoked. Never use it. Never put passwords, recovery information or private keys into chat, Git or scripts. The deploy helper rejects the revoked alias and verifies the selected key's public address. Reuse the approved replacement identity on mainnet.
+
+## Verified Onyx receipts
+
+| Operation | Transaction | Height | Gas used |
 | --- | --- | --- | --- |
-| Onyx | `onyx-1` | `https://rpc.onyx.testnets.gno.land:443` | v1.9.0-rc.2 |
-| Mainnet | `gnoland-1` | `https://rpc.gno.land:443` | v1.9.0 |
+| Deploy | `q7SgS65iBK543fXt7Nps9QCKwLb4SuuNvcGzxeSZvi0=` | 1928374 | 8,327,618 |
+| Verify ABAC → ID 1 | `ZjyTVfQmzM5pqW3kJOov6ozXZgKHF4O81H+4LtebMvY=` | 1928431 | 2,258,139 |
 
-Official references: [Getting started](https://docs.gno.land/builders/getting-started/), [networks](https://docs.gno.land/resources/gnoland-networks/), [gas fees](https://docs.gno.land/resources/gas-fees/), [storage deposits](https://docs.gno.land/resources/storage-deposit/). Live RPC status was read for both networks. The same realm tests passed with stable and Onyx-matching compilers. GPAS Onyx was reachable and in automatic mode.
+Both used chain `onyx-1`, 10,000,000 gas wanted, 100,000 ugnot gas fee. GPAS [passed at 16:41:15 UTC on 17 December](https://gpas.onyx.testnets.gno.land/?path=gno.land%2Fr%2Fg1vem5dgv84d0atc6u4ydp6xwpasrcf0lc93a0g7%2Ftinytrace); package metadata reports `live`. [Replay #1](https://onyx.testnets.gno.land/r/g1vem5dgv84d0atc6u4ydp6xwpasrcf0lc93a0g7/tinytrace:1) is HTTP 200 in a fresh browser with no wallet. Its four moves and Ben/Cy ticket table match ABAC. Deployed source equals the reviewed file byte for byte.
 
-## Owner action needed: select and fund the deployer
-
-In your own terminal, from the repository root:
+[Complete machine-readable evidence](onyx-verification.json) contains block URLs, transaction indices, recomputed hashes, execution returns, public account data and source hash. Recheck without signing:
 
 ```sh
 source scripts/env.sh
-gnokey add tinytrace-deployer
+node scripts/check-onyx.mjs
 ```
 
-Use an encrypted key and keep its recovery information privately. Do not put a seed, password or private key in chat, Git, an environment file, or a deployment script. If you already have a suitable wallet/key, reuse it instead. Share **only the public `g1…` address and local key name**. Reuse this dedicated key for mainnet later. Never reuse the local Gno integration identity.
-
-Using that public address:
+The commands already signed privately by the owner were:
 
 ```sh
-node scripts/prepare-onyx.mjs YOUR_PUBLIC_G1_ADDRESS
+node scripts/prepare-onyx.mjs g1vem5dgv84d0atc6u4ydp6xwpasrcf0lc93a0g7 tinytrace-deployer-v2
+node scripts/onyx.mjs deploy tinytrace-deployer-v2
+node scripts/onyx.mjs verify tinytrace-deployer-v2
 ```
 
-This validates the Bech32 checksum, rejects Gno's development fixture, writes a source-only deployment package under ignored `.local/onyx/realm`, sets its exact address-based module path, lints it and records its source hash. It never signs or broadcasts. It refuses to silently change an already staged deployer.
+**Do not redeploy.** The helper now checks `vm/qpkgmeta_json` and rejects both parked and live packages. Repeating Verify returns the same ID but still pays a network transaction fee; idempotence and rejection were already verified locally. Additional Onyx signatures are not needed for the demo.
 
-Go to <https://faucet.gno.land/>, select **Onyx**, and request free test tokens for the public address. Complete any faucet challenge yourself. There is no purchase step.
+## Mainnet preparation and funding
+
+The [read-only preflight](mainnet-preflight.json) confirms `gnoland-1`, zero balance, no account, and an absent package at the same approved path. Source is staged under ignored `.local/mainnet/realm`. Refresh without wallet access:
 
 ```sh
-node scripts/onyx.mjs status tinytrace-deployer
-node scripts/onyx.mjs unsigned tinytrace-deployer
-node scripts/onyx.mjs simulate tinytrace-deployer
+source scripts/env.sh
+node scripts/prepare-mainnet.mjs
 ```
 
-`unsigned` prints an unsigned transaction after checking that the local key's public address matches the reviewed path. `simulate` asks gnokey to sign **for Onyx only**, but broadcasts nothing. Inspect its gas and storage output before deploying. The helper caps storage at 10,000,000 ugnot, requests 10,000,000 gas and offers a 100,000 ugnot fee from faucet funds. These are conservative caps, not a quote. If the simulation needs more gas/storage or the live fee changes, review and adjust the helper; don't disable simulation.
+At the recorded rates, 7,177 observed Onyx storage bytes × 100 ugnot = **717,700 ugnot**. Two gas fees at 10M gas × 1 ugnot / 1,000 gas add **20,000 ugnot**. Projected total: **737,700 ugnot (0.7377 GNOT)**. Onyx's initial storage is inferred from the 200 GNOT faucet balance, final balance, two known fees and ABAC's 501-byte receipt; it agrees with the local package storage measurement. Mainnet execution may differ.
 
-## Deploy and verify Onyx
+Request **1 sponsored GNOT**; buy nothing. Proposed caps: 700,000 ugnot deployment deposit, 100,000 ugnot verification deposit, 10,000 ugnot fee each, combined maximum **820,000 ugnot**. These caps are not an exact cost or permission to spend. [Funding request draft](FUNDING-REQUEST.md).
 
-Run in your terminal so the key password stays there:
+## Owner-only commands — not yet authorized
+
+First obtain sponsored funding and explicit approval for a **signature-only mainnet simulation**. The CLI signs even with `-simulate only`. Only after that approval, the owner can run privately:
 
 ```sh
-node scripts/onyx.mjs deploy tinytrace-deployer
+cd ~/Desktop/TinyTrace
+source scripts/env.sh
+node scripts/prepare-mainnet.mjs
+gnokey maketx addpkg \
+  -pkgpath gno.land/r/g1vem5dgv84d0atc6u4ydp6xwpasrcf0lc93a0g7/tinytrace \
+  -pkgdir "$PWD/.local/mainnet/realm" \
+  -gas-wanted 10000000 -gas-fee 10000ugnot -max-deposit 700000ugnot \
+  -chainid gnoland-1 -remote https://rpc.gno.land:443 \
+  -simulate only tinytrace-deployer-v2
 ```
 
-Save the actual transaction hash, height and package path from the successful receipt. Then open the exact GPAS URL printed by the preparation script and wait until it **passes and is enabled**:
+Share only the public simulation result: gas, storage and estimated cost. Review it against balance and caps; obtain explicit broadcast approval for the exact path and source hash. Only then run the same command **without `-simulate only`**. This handoff does not authorize that broadcast.
 
-`https://gpas.onyx.testnets.gno.land/?path=gno.land/r/YOUR_PUBLIC_G1_ADDRESS/tinytrace`
-
-A successful `addpkg` receipt alone is not proof of activation. A package may spend time in the review queue. Do not redeploy to a new path merely because activation is pending.
+After successful deployment, verify its block receipt, exact deployed source and [mainnet GPAS](https://gpas.gno.land/). When live, obtain approval for ABAC and privately run:
 
 ```sh
-node scripts/onyx.mjs verify tinytrace-deployer
+gnokey maketx call \
+  -pkgpath gno.land/r/g1vem5dgv84d0atc6u4ydp6xwpasrcf0lc93a0g7/tinytrace \
+  -func Verify -args ABAC \
+  -gas-wanted 10000000 -gas-fee 10000ugnot -max-deposit 100000ugnot \
+  -chainid gnoland-1 -remote https://rpc.gno.land:443 tinytrace-deployer-v2
 ```
 
-This calls `Verify("ABAC")`. Record its returned replay ID, transaction hash and height. Repeat to check the ID is stable. Use native gnoweb Actions for other traces; `ABA` must be rejected, and `ABACA` must be rejected for continuing past the first duplicate. The local suite already covers these cases without spending test tokens.
+Record the real returned ID and transaction, read that replay anonymously, then update site/docs. No mainnet simulation, signature, transaction or GPAS submission has occurred so far.
 
-Read the result in a fresh session without a wallet:
+Official references: [deploying packages](https://docs.gno.land/builders/deploy-packages), [networks](https://docs.gno.land/resources/gnoland-networks/), [gas fees](https://docs.gno.land/resources/gas-fees/), [storage deposits](https://docs.gno.land/resources/storage-deposit/).
 
-```text
-https://onyx.testnets.gno.land/r/YOUR_PUBLIC_G1_ADDRESS/tinytrace:RETURNED_REPLAY_ID
-```
+## GitHub and production
 
-Also query read-only:
+[Public repository](https://github.com/AdityaKaushal17/TinyTrace) · [GitHub Pages](https://adityakaushal17.github.io/TinyTrace/) · [workflow](../.github/workflows/pages.yml).
 
-```sh
-gnokey query vm/qrender \
-  -data 'gno.land/r/YOUR_PUBLIC_G1_ADDRESS/tinytrace:RETURNED_REPLAY_ID' \
-  -remote https://rpc.onyx.testnets.gno.land:443
-```
-
-The page must show ABAC, the four named moves, Ben #2 / Cy #2 in the original, and Ben #2 / Cy #3 in the fix. Compare `vm/qfile` for `.../tinytrace/tinytrace.gno` against the staged source. Only then put the actual Onyx metadata in [deployment.js](../site/deployment.js), promote the replay link, and update the README and submission fields. Populate `network`, `realmPath`, `webBase`, `rpcBase`, `replayId`, `trace`, `verificationTx`, `height` and `gpasStatus` with observed values. Never mark preparation as deployment.
-
-## Mainnet: hard stop before signing
-
-Reuse the same deployer key. The helper intentionally has **no mainnet mode** and rejects a changed chain or endpoint. Read-only balance queries are allowed once the public address is known:
-
-```sh
-gnokey query bank/balances/YOUR_PUBLIC_G1_ADDRESS -remote https://rpc.gno.land:443
-gnokey query auth/gasprice -remote https://rpc.gno.land:443
-gnokey query params/vm:p:storage_price -remote https://rpc.gno.land:443
-```
-
-Observed mainnet rates: `1ugnot / 1000 gas`, `100ugnot / byte`; default deposit cap `100000000ugnot`. The local v1.9.0 package simulation used 8,952,322 gas and 6,676 storage bytes. Its deposit was 667,600 ugnot, and a 10,000 ugnot gas fee made the local total 677,600 ugnot (0.6776 GNOT). Suggested local gas with 5% margin was 9,399,939. Mainnet execution and account overhead can differ.
-
-**Unknown:** deployer balance and exact mainnet requirement. `gnokey -simulate only` signs before simulating, as verified in the v1.9.0 CLI source. Obtain the owner's explicit approval before even that mainnet simulation. Obtain separate explicit approval for the final path, source hash, cost cap and broadcast. Do not buy tokens. Use grants/funding supplied to the owner's address if needed; keep out-of-pocket cost ₹0. Check [mainnet GPAS](https://gpas.gno.land/) after any eventually approved deployment.
-
-## Public GitHub repository and Pages
-
-Publication was explicitly authorized on 17 December. [AdityaKaushal17/TinyTrace](https://github.com/AdityaKaushal17/TinyTrace) is public, and [the website](https://adityakaushal17.github.io/TinyTrace/) returns HTTP 200. The authenticated Homebrew Git/GitHub CLI installations were used. The clean baseline is commit `14fc742cf81adaad82ac8f87726d15c2abc89961`; commits are unsigned because the owner's personal signing key was locked. No global signing settings were changed.
-
-Pages uses **GitHub Actions**, and [pages.yml](../.github/workflows/pages.yml) deploys only `site/` after verification. Asset paths and share URLs support the `/TinyTrace/` subpath. No paid hosting is used. The first fresh-runner check revealed a missing GNOROOT during bootstrap; this was fixed. Later Pages artifact/API failures were transient, and a new run deployed successfully.
-
-Chromium verified controls, clipboard, downloads, responsive layouts and a fresh wallet-free local replay. [Browser evidence](browser-verification.json) and [screenshots](screenshots/) are committed. Actual wallet cancellation/signing remains unverified; the playground delegates it to native gnoweb Actions.
+Pages uploads only `site/` after Gno, parity, frontend, actual ZIP, browser and local-chain checks. No paid service is used. Commits use the owner's public GitHub noreply address and are unsigned because the personal signing key was locked; global Git signing settings were not changed. Browser wallet signing/cancellation is untested; owner gnokey signing is verified on Onyx.

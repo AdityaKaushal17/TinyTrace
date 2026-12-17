@@ -5,6 +5,8 @@ import {resolve} from 'node:path';
 import {spawnSync} from 'node:child_process';
 const root=resolve(import.meta.dirname,'..');
 const address=process.argv[2];
+const keyAlias=process.argv[3] || 'tinytrace-deployer-v2';
+if (keyAlias === 'tinytrace-deployer' || !/^[A-Za-z0-9_-]+$/.test(keyAlias)) throw Error('Use the approved replacement key alias; the original deployer is revoked.');
 function validAddress(value) {
  if(typeof value!=='string' || !/^g1[qpzry9x8gf2tvdw0s3jn54khce6mua7l]{38}$/.test(value))return false;
  const chars='qpzry9x8gf2tvdw0s3jn54khce6mua7l', generators=[0x3b6a57b2,0x26508e6d,0x1ea119fa,0x3d4233dd,0x2a1462b3];
@@ -29,7 +31,7 @@ writeFileSync(resolve(dir,'tinytrace.gno'),source);
 writeFileSync(resolve(dir,'gnomod.toml'),`module = "${realmPath}"\ngno = "0.9"\n`);
 const check=spawnSync(process.env.GNO||resolve(root,'.tools/bin/gno'),['lint','.'],{cwd:dir,encoding:'utf8',env:{...process.env,GNOROOT:gnoRoot}});
 if(check.error)throw check.error;if(check.status!==0)throw Error(check.stdout+check.stderr);
-const metadata={address,realmPath,chainId:'onyx-1',rpc:'https://rpc.onyx.testnets.gno.land:443',webURL:`https://onyx.testnets.gno.land/r/${address}/tinytrace`,gpasURL:`https://gpas.onyx.testnets.gno.land/?path=${encodeURIComponent(realmPath)}`,sourceSHA256:createHash('sha256').update(source).digest('hex'),status:'prepared; not signed or deployed'};
+const metadata={address,keyAlias,realmPath,chainId:'onyx-1',rpc:'https://rpc.onyx.testnets.gno.land:443',webURL:`https://onyx.testnets.gno.land/r/${address}/tinytrace`,gpasURL:`https://gpas.onyx.testnets.gno.land/?path=${encodeURIComponent(realmPath)}`,sourceSHA256:createHash('sha256').update(source).digest('hex'),status:'prepared; not signed or deployed'};
 writeFileSync(existing,JSON.stringify(metadata,null,2)+'\n');
 console.log(JSON.stringify(metadata,null,2));
 console.log('Next: fund this PUBLIC address at https://faucet.gno.land/ on Onyx. Then run node scripts/onyx.mjs simulate YOUR_KEY_NAME in your terminal.');

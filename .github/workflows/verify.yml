@@ -27,6 +27,7 @@ jobs:
         run: |
           source scripts/env.sh
           npm test
+          npm run test:parity
           node scripts/check-regression.mjs
       - name: Install Chromium for browser checks
         run: |
@@ -54,5 +55,6 @@ jobs:
           path: |
             docs/verification.json
             docs/regression.json
+            docs/parity.json
             docs/browser-verification.json
             docs/screenshots/

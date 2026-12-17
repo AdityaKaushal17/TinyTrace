@@ -1,0 +1,54 @@
+{
+  "checkedAt": "2026-12-17T22:08:56.520Z",
+  "address": "g1vem5dgv84d0atc6u4ydp6xwpasrcf0lc93a0g7",
+  "keyAlias": "tinytrace-deployer-v2",
+  "realmPath": "gno.land/r/g1vem5dgv84d0atc6u4ydp6xwpasrcf0lc93a0g7/tinytrace",
+  "sourceSHA256": "89471e136d6f4b8019978aa5bcce309fb7a388dab412299c1f9a579891bae26a",
+  "chainId": "gnoland-1",
+  "rpc": "https://rpc.gno.land:443",
+  "observedHeight": "2356647",
+  "readOnly": true,
+  "sourceStaged": true,
+  "queries": {
+    "bank/balances/g1vem5dgv84d0atc6u4ydp6xwpasrcf0lc93a0g7": {
+      "url": "https://rpc.gno.land/abci_query?path=%22bank%2Fbalances%2Fg1vem5dgv84d0atc6u4ydp6xwpasrcf0lc93a0g7%22&data=0x",
+      "value": "\"\""
+    },
+    "auth/accounts/g1vem5dgv84d0atc6u4ydp6xwpasrcf0lc93a0g7": {
+      "url": "https://rpc.gno.land/abci_query?path=%22auth%2Faccounts%2Fg1vem5dgv84d0atc6u4ydp6xwpasrcf0lc93a0g7%22&data=0x",
+      "value": "null"
+    },
+    "auth/gasprice": {
+      "url": "https://rpc.gno.land/abci_query?path=%22auth%2Fgasprice%22&data=0x",
+      "value": "{\n  \"gas\": \"1000\",\n  \"price\": \"1ugnot\"\n}"
+    },
+    "params/vm:p:storage_price": {
+      "url": "https://rpc.gno.land/abci_query?path=%22params%2Fvm%3Ap%3Astorage_price%22&data=0x",
+      "value": "\"100ugnot\""
+    },
+    "params/vm:p:default_deposit": {
+      "url": "https://rpc.gno.land/abci_query?path=%22params%2Fvm%3Ap%3Adefault_deposit%22&data=0x",
+      "value": "\"100000000ugnot\""
+    },
+    "vm/qpkgmeta_json": {
+      "url": "https://rpc.gno.land/abci_query?path=%22vm%2Fqpkgmeta_json%22&data=0x676e6f2e6c616e642f722f673176656d3564677638346430617463367534796470367877706173726366306c633933613067372f74696e797472616365",
+      "value": "{\"path\":\"gno.land/r/g1vem5dgv84d0atc6u4ydp6xwpasrcf0lc93a0g7/tinytrace\",\"status\":\"absent\"}"
+    }
+  },
+  "funding": {
+    "balanceUGNOT": 0,
+    "basis": "Public bank balance query; see queries",
+    "projectedStorageUGNOT": 717700,
+    "projectedGasFeesUGNOT": 20000,
+    "projectedTotalUGNOT": 737700,
+    "projectionBasis": "Onyx account delta: 6676 deployment bytes plus 501 ABAC bytes at 100 ugnot/byte; two 10M-gas transactions at 1 ugnot/1000 gas.",
+    "proposedDepositCapsUGNOT": {
+      "deployment": 700000,
+      "verification": 100000
+    },
+    "proposedTotalCostCapUGNOT": 820000,
+    "requestedSponsoredUGNOT": 1000000,
+    "exactMainnetCost": "UNKNOWN until an owner-approved simulation; these are projections and caps, not a quote"
+  },
+  "authorization": "No mainnet signing, simulation or broadcast authorized or performed. Owner approval and sponsored funds required."
+}

@@ -128,8 +128,12 @@ if (deployment) {
   byId('replay-link').href=base+':'+deployment.replayId; byId('replay-link').target='_blank'; byId('replay-link').rel='noopener';
   byId('submit-link').target='_blank'; byId('submit-link').rel='noopener';
   byId('replay-link').textContent=isOnyx?'Read verified Onyx replay':'Read verified local replay'; byId('replay-link').hidden=false;
+  if(isOnyx){
+    const hero=byId('hero-replay');hero.href=byId('replay-link').href;hero.target='_blank';hero.rel='noopener';hero.hidden=false;
+    const receipt=byId('receipt-link');receipt.href=deployment.rpcBase+'/block_results?height='+deployment.height;receipt.target='_blank';receipt.rel='noopener';receipt.hidden=false;
+  }
   byId('check-replay').hidden=false;
-  byId('deployment-status').textContent=isOnyx?'ABAC recorded on Onyx. Public replay; no wallet needed.':'ABAC verified on the disposable local chain. Start gnodev and run the local check to recreate it. Onyx is pending.';
+  byId('deployment-status').textContent=isOnyx?'ABAC recorded on Onyx · replay #'+deployment.replayId+' · block '+deployment.height+' · GPAS '+deployment.gpasStatus+'. No wallet needed to read.':'ABAC verified on the disposable local chain. Start gnodev and run the local check to recreate it.';
   byId('check-replay').onclick=async()=>{
     const button=byId('check-replay'); button.disabled=true; byId('replay-status').textContent='Checking the recorded replay…';
     try {

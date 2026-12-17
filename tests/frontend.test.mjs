@@ -41,7 +41,9 @@ test('no solution is exposed before request; limit, hint and minimum subsequence
  await b.click('long-example');assert.equal(b.el('trace-code').textContent,'AAAAABAC');assert.equal(b.el('minimization').hidden,true);
 });
 test('shared links, copy fallback and hosted network labeling',async()=>{
- const a=app('https://adityakaushal17.github.io/TinyTrace/?trace=ABAC');assert.equal(a.el('trace-code').textContent,'ABAC');assert.ok(a.el('replay-link').hidden);
+ const a=app('https://adityakaushal17.github.io/TinyTrace/?trace=ABAC');assert.equal(a.el('trace-code').textContent,'ABAC');assert.equal(a.el('replay-link').hidden,false);
+ assert.match(a.el('replay-link').href,/^https:\/\/onyx\.testnets\.gno\.land\/r\/g1vem5dgv84d0atc6u4ydp6xwpasrcf0lc93a0g7\/tinytrace:1$/);
+ assert.equal(a.el('network-label').textContent,'Onyx · testnet');
  await a.click('share');assert.match(a.context.copied,/github.io\/TinyTrace\/\?challenge=double-ticket-v1&trace=ABAC/);
  a.context.navigator.clipboard.writeText=async()=>{throw Error('denied');};a.el('share-url').select=()=>{};await a.click('copy');assert.match(a.el('action-message').textContent,/Clipboard unavailable/);
  const b=app('https://example.test/?trace=ABAC%0A');assert.ok(!b.el('link-error').hidden);assert.equal(b.el('trace-code').textContent,'—');

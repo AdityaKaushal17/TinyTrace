@@ -78,7 +78,7 @@ const report = {
   rejected:{trace:'ABA', reason:'trace has no duplicate ticket', ...receipt(invalid)},
   trailingRejected:'ABACA', replayURL, anonymousHTTPStatus:page.status, nativeActionsPrefill:true,
   sourceSHA256: (await import('node:crypto')).createHash('sha256').update(readFileSync(resolve(root, 'realm/tinytrace.gno'))).digest('hex'),
-  onyx:{status:'blocked: no deployer selected/funded', transaction:null, replayURL:null, gpas:'not submitted'},
+  onyxEvidence:'See docs/onyx-verification.json; this report covers the disposable local chain only',
   browserVisualQA:'See docs/browser-verification.json for separately executed browser checks'
 };
 mkdirSync(resolve(root,'docs'),{recursive:true});

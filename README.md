@@ -1,69 +1,71 @@
 # TinyTrace
 
-**Mainnet realm:** not deployed. **Mainnet verification transaction:** none.
+**Find the smallest sequence that breaks the program.**
 
-**Find the smallest sequence that breaks the program.** Replay the failure and turn it into a runnable regression test. TinyTrace's **Double Ticket** challenge runs the same guest movements through an original queue and a fixed queue. A Gno realm independently verifies successful traces and publishes wallet-free replay pages.
+[Play now](https://adityakaushal17.github.io/TinyTrace/) · [Verified Onyx replay](https://onyx.testnets.gno.land/r/g1vem5dgv84d0atc6u4ydp6xwpasrcf0lc93a0g7/tinytrace:1) · [Demo](docs/DEMO.md) · [CI](https://github.com/AdityaKaushal17/TinyTrace/actions)
 
-**[Play TinyTrace](https://adityakaushal17.github.io/TinyTrace/)** · [Public repository](https://github.com/AdityaKaushal17/TinyTrace) · [CI](https://github.com/AdityaKaushal17/TinyTrace/actions)
+TinyTrace is a playable debugging puzzle for Gnome Tavern. Double Ticket sends the same moves through an original queue and a fixed queue. Find a failure, inspect its history, minimize the reproduction, and download a regression test. A Gno realm independently replays submitted moves and stores a public record on its network.
 
-No wallet or sign-up is needed. You can also open [site/index.html](site/index.html) or run the local server below.
+**Play and read replays without a wallet. Onyx is live and GPAS passed. Mainnet is not deployed: sponsored funding and owner approval are pending.**
 
-**Website: published**, anonymous HTTP 200 on 17 December 2026. GitHub Actions verifies the realm, exports and local chain before Pages deploys only the static `site/` directory.
-
-![Double Ticket debugger showing the original duplicate and fixed tickets](docs/screenshots/desktop-1280.png)
-
-## Deployment status — 17 December 2026
-
-| Target | Exact path / URL | Status |
-| --- | --- | --- |
-| Local realm | `gno.land/r/demo/tinytrace` | Verified on chain `dev`, Gno v1.9.0 |
-| Local public replay | <http://127.0.0.1:8888/r/demo/tinytrace:1> | ABAC, replay #1, anonymous HTTP 200; requires the local node |
-| Onyx realm | Not assigned; needs the deployer's public address | Not deployed |
-| Onyx base URL | <https://onyx.testnets.gno.land/> | Live network `onyx-1`; observed v1.9.0-rc.2 |
-| Onyx verification transaction | None | Blocked on wallet selection, faucet funding and signing |
-| Onyx GPAS | <https://gpas.onyx.testnets.gno.land/> | Service in automatic mode; TinyTrace **not submitted** |
-| Mainnet | `gnoland-1`, <https://gno.land/> | Live network observed v1.9.0; no signing or deployment attempted |
-| Mainnet GPAS | <https://gpas.gno.land/> | TinyTrace not submitted |
-
-The final address-based path will be `gno.land/r/<deployer-public-address>/tinytrace`. A placeholder is not a deployed realm. Reuse that dedicated deployer key for mainnet; never use the local integration identity. [Deployment instructions](docs/DEPLOYMENT.md) include the exact steps that require the owner.
-
-**Local verification transaction:** `FI+LrQGgEHjnFlbXUjUoBfPy3o1BT2MdWUeYrOQRdKI=` at height **7**, chain **dev**. This is local evidence, not an Onyx or mainnet transaction. The node is disposable: recreate its records with the local check after restarting it. [Machine-readable evidence](docs/verification.json) records all receipts and the deployed source hash.
+![Original duplicate and fixed queue](docs/screenshots/desktop-1280.png)
 
 ## Try Double Ticket
 
-1. Click **Asha joins**, **Ben joins**, **Asha leaves**, **Cy joins** — `ABAC`.
-2. The original gives Ben and Cy **#2**. The fixed queue gives Ben **#2**, Cy **#3**.
-3. Scrub the timeline to inspect the first bad transition. Branch from an earlier state, undo, reset, or replay automatically. Keyboard shortcuts: **A**, **B**, **C**.
-4. Choose **Try an 8-move trace**, then **Minimize trace**. `AAAAABAC → ABAC` removes moves 2–5, a 50% reduction. The before/after comparison shows each removed move. Exhaustive tests establish that four moves are globally shortest for Double Ticket.
-5. Download the ZIP. Its original and fixed folders contain the **same regression test**. Run `gno test .` in each: original fails, fixed passes.
-6. Open the verified local replay. When Onyx is deployed, **Verify in gnoweb Actions** will open the native form with your trace filled in. Only recording a trace requires signing.
+1. Click **Asha joins → Ben joins → Asha leaves → Cy joins**: `ABAC`.
+2. Original: Ben and Cy both hold **#2**. Fixed: Ben holds **#2**, Cy holds **#3**.
+3. Inspect the timeline; step backward, replay, branch, undo or reset. Keyboard: **A**, **B**, **C**.
+4. Try the eight-move example and minimize it: `AAAAABAC → ABAC`, removing four moves. `CCABAC → ABAC` also passes the minimization test. No trace shorter than four moves can fail.
+5. Download the ZIP. Run `gno test .` in `original/` and `fixed/`: the **byte-identical test fails before the fix and passes after it**.
+6. Read the [real public replay](https://onyx.testnets.gno.land/r/g1vem5dgv84d0atc6u4ydp6xwpasrcf0lc93a0g7/tinytrace:1). To record a trace yourself, use **Verify in gnoweb Actions**; only submission requires signing.
 
-Shared `?challenge=double-ticket-v1&trace=ABAC` links reconstruct a **local preview** under the GitHub Pages subpath. They do not claim blockchain verification. Invalid characters, oversized traces and moves after the first failure are rejected.
+Shared preview links reconstruct moves locally. They do not imply that a new trace has been recorded on chain. The playground remains usable if RPC or wallet access is unavailable.
 
-## Local setup
+## Deployment evidence
 
-No frontend build or production dependencies are needed. Node is used only for development and tests; Gno runs the realm.
+Verified on 17 December 2026 UTC. Full receipts, source comparison and anonymous Chromium read: [onyx-verification.json](docs/onyx-verification.json).
+
+| Field | Verified value |
+| --- | --- |
+| Network | Onyx, `onyx-1` |
+| Realm path | `gno.land/r/g1vem5dgv84d0atc6u4ydp6xwpasrcf0lc93a0g7/tinytrace` |
+| Public replay | [ABAC, replay #1](https://onyx.testnets.gno.land/r/g1vem5dgv84d0atc6u4ydp6xwpasrcf0lc93a0g7/tinytrace:1) |
+| Deployment transaction | `q7SgS65iBK543fXt7Nps9QCKwLb4SuuNvcGzxeSZvi0=` |
+| Deployment height / gas used | **1928374** / **8,327,618** |
+| ABAC verification transaction | `ZjyTVfQmzM5pqW3kJOov6ozXZgKHF4O81H+4LtebMvY=` |
+| Verification height / gas used | **1928431** / **2,258,139** |
+| Transaction return | `(1 int)` — replay ID **1** |
+| GPAS | [Passed](https://gpas.onyx.testnets.gno.land/?path=gno.land%2Fr%2Fg1vem5dgv84d0atc6u4ydp6xwpasrcf0lc93a0g7%2Ftinytrace), verdict **2026-12-17T16:41:15Z**; package status **live** |
+| Source SHA-256 | `89471e136d6f4b8019978aa5bcce309fb7a388dab412299c1f9a579891bae26a` — deployed source matches |
+| Mainnet deployment / transaction / GPAS | **Not deployed / none / not submitted** |
+
+Both transaction hashes were independently recomputed from block transaction bytes and matched to successful execution results. [Deployment result](https://rpc.onyx.testnets.gno.land/block_results?height=1928374) · [ABAC result](https://rpc.onyx.testnets.gno.land/block_results?height=1928431).
+
+The owner signed both Onyx transactions privately with **`tinytrace-deployer-v2`**. The original `tinytrace-deployer` is revoked and must never be used. Reuse only the approved replacement identity for eventual mainnet deployment.
+
+## Run locally
+
+The frontend is plain HTML, CSS and JavaScript. There is no production dependency or build step.
 
 ```sh
-# From this repository's root, on macOS or Linux:
 bash scripts/bootstrap.sh
 source scripts/env.sh
 npm ci --ignore-scripts
 bash scripts/dev.sh
 ```
 
-Open <http://127.0.0.1:4173/>. The local chain serves gnoweb at <http://127.0.0.1:8888/> and RPC at `127.0.0.1:26657`. In a second terminal:
+Play at <http://127.0.0.1:4173/>. The disposable local chain serves gnoweb at `127.0.0.1:8888` and RPC at `127.0.0.1:26657`. In a second terminal:
 
 ```sh
 source scripts/env.sh
-node scripts/check-local.mjs
+npm run test:local
 ```
 
-That command imports Gno's publicly documented integration fixture into **`.local/dev` only**, checks the chain is `dev`, submits ABAC twice, broadcasts invalid ABA to prove execution rejection, checks trailing-move rejection, compares storage, checks the deployed source, and reads the public replay. Never fund or use the development identity on shared networks. Its seed is read from the ignored toolchain installation and is not distributed in this repository.
+The local check uses Gno's public development fixture **only in `.local/dev`**, rejects any chain other than `dev`, and never accesses the owner's wallet. Never fund or use that public fixture on shared networks. Local replay state is recreated after restarting the disposable node.
 
-The bootstrap pins **Gno v1.9.0** and **Node v24.24.0**, checks binary release checksums, and keeps downloads in ignored `.tools/`. The realm's `gno = "0.9"` is the language-version declaration, not the CLI release number. Windows users can run the commands in WSL.
+Bootstrap pins **Gno v1.9.0** and **Node v24.24.0**, validates release checksums, and keeps tooling in ignored `.tools/`. `gno = "0.9"` is the language version, not the tool release. Windows users can use WSL.
 
-## Checks actually executed
+## Checks actually verified
 
 ```sh
 source scripts/env.sh
@@ -71,53 +73,59 @@ gno fmt -C realm -diff .
 gno lint -C realm .
 gno test -C realm -v .
 npm test
-node scripts/check-regression.mjs
+npm run test:parity
+npm run test:regression
 PLAYWRIGHT_BROWSERS_PATH="$PWD/.tools/pw-browsers" npx playwright install chromium
 npm run test:browser
-# Requires the local chain:
-node scripts/check-local.mjs
+npm run test:local       # local node required
+node scripts/check-onyx.mjs  # public reads only; Chromium required
 ```
 
-| Check | Result |
+| Check | Result / evidence |
 | --- | --- |
-| Realm format, lint, 4 Gno tests | Passed on stable v1.9.0 |
-| Same realm tests on Onyx's v1.9.0-rc.2 | Passed |
-| 13 JavaScript / DOM tests | Passed |
-| All 9,841 sequences of 0–8 moves | Fixed-ticket uniqueness and first-failure stopping checked |
-| All 40 traces shorter than four moves | No duplicate; proves the four-move lower bound |
-| Actual generated ZIP extracted and tested with Gno | Original fails for the intended invariant; fixed passes |
-| Repeated ABAC and invalid submissions | Same replay ID / unchanged storage |
-| Anonymous gnoweb replay and prefilled Actions link | HTTP 200 / correct ABAC argument |
-| Actual Chromium controls, clipboard, download and screenshots | Passed at 1440 / 1280 / 768 / 390 CSS pixels; no horizontal overflow or unexpected console errors |
-| Wallet signing/rejection in a real browser | **Not verified**: submission uses external native Actions; no custom wallet integration |
-| Public website and GitHub-hosted CI | Published; realm, frontend, ZIP and local-chain jobs passed on a fresh Linux runner |
-| Onyx deployment and GPAS activation | **Not completed**: owner account/funding/signing required |
+| Realm format, lint, four Gno tests | **PASS**, stable v1.9.0; also tested with v1.9.0-rc.2 |
+| Thirteen engine/DOM tests | **PASS** |
+| Actual Gno/browser comparison of all 9,841 traces, lengths 0–8 | **PASS**: first duplicate and all original/fixed ticket values match; [parity](docs/parity.json) |
+| All 40 traces shorter than four moves | **PASS**: no duplicate |
+| Local ABAC, repeated ABAC, ABA and ABACA | **PASS**: acceptance, stable ID, rejection, unchanged storage; [local receipts](docs/verification.json) |
+| Actual browser ZIP download executed with Gno | **PASS**: original intentionally fails, fixed passes unchanged; [regression](docs/regression.json) |
+| Chromium controls, clipboard, shared links, download, RPC-error recovery | **PASS** at 1440, 1280, 768, 390 and 360 px; [browser evidence](docs/browser-verification.json) |
+| Onyx deployment, GPAS, source equality, ABAC and anonymous public replay | **PASS**; [Onyx evidence](docs/onyx-verification.json) |
+| GitHub Pages / fresh Linux CI | **Published**; [workflow runs](https://github.com/AdityaKaushal17/TinyTrace/actions), [production checks](docs/hosted-browser-verification.json) |
+| Real browser wallet signing/cancellation | **Not tested**; native Actions delegates signing externally. Owner used gnokey successfully. |
+| Mainnet deployment | **BLOCKED** on sponsored funds and owner approval |
 
-[Regression evidence](docs/regression.json) includes the test’s SHA-256, identical-file check and real Gno output from an actual Chromium download. [Browser evidence](docs/browser-verification.json) records viewport measurements and interactions; [screenshots](docs/screenshots/) show the layouts and local wallet-free replay. DOM tests supplement these real browser checks. No actual wallet signing has been tested.
+The exported ABAC regression SHA-256 is `ea14286283970d7d7aba97164c8d5c9d210e8e1d56f1fa6012d572eb1d1d3791`. The test stays identical between original and fixed implementations. Screenshots are [here](docs/screenshots/).
 
-## Architecture
+## Why Gno
 
 ```mermaid
 flowchart LR
-    Player[Player / no wallet] --> UI[Static HTML + CSS + JS]
-    UI --> Preview[Deterministic local replay / timeline]
-    UI --> ZIP[Original + fixed regression ZIP]
-    UI --> Actions[Native gnoweb Actions / owner signs]
-    Actions --> Realm[Gno Verify / independent replay]
-    Realm --> Store[Deduplicated trace + replay ID]
-    Store --> Render[Public Render / no wallet]
+    Player[Player / no wallet] --> UI[Static playground]
+    UI --> Preview[Replay / timeline / minimization]
+    UI --> ZIP[Regression ZIP]
+    UI --> Actions[Native gnoweb Actions]
+    Actions --> Realm[Independent Gno verification]
+    Realm --> Store[Deduplicated trace and ID]
+    Store --> Render[Public replay / no wallet]
 ```
 
-Gno provides a shared, deterministic verifier and persistent public replay, so the browser's claimed result is never trusted. The realm stores only accepted trace strings and their IDs; it reconstructs both queues when rendering. Input is bounded to eight A/B/C moves. Verification stops at the first duplicate, only accepts it on the final move, and validates before writing state. At most 9,840 nonempty traces exist; the index renders only ten records and replay IDs are bounded before parsing.
+The realm trusts only the submitted moves. It validates one to eight uppercase A/B/C characters, independently runs both queues, and accepts only when the final move creates the first duplicate. Invalid characters, empty or excessive input, non-failures and moves after the first duplicate are rejected before persistent state changes. Resubmitting an accepted trace returns its existing ID.
 
-## Deployment and spending
+Rendering reconstructs both queues from stored moves. The index shows at most ten records and validates replay IDs before parsing. The bounded input space contains at most 9,840 nonempty traces. Minimization checks every subsequence, shortest first, with deterministic position ordering for ties.
 
-**₹0 out of pocket; no tokens purchased. No mainnet transaction signed or broadcast.** A local add-package simulation measured **8,952,322 gas**, **6,676 bytes** of storage and a **667,600 ugnot** storage deposit. With a 10,000 ugnot fee, that local total is **677,600 ugnot = 0.6776 GNOT**. Mainnet's read-only queries returned `1ugnot / 1000 gas` and `100ugnot / storage byte`. This is a local estimate, not an exact mainnet quote. The deployer's available mainnet balance and exact required amount remain unknown until the public address is selected and an approved account-specific simulation is run.
+## Deployment, cost and remaining work
 
-See [deployment details](docs/DEPLOYMENT.md), [75-second demo](docs/DEMO.md), [submission draft](docs/SUBMISSION.md) and [continuation status](docs/PROGRESS.md).
+**₹0 out of pocket. No tokens purchased. No mainnet transaction signed or broadcast.** The approved Onyx address received 200 free test GNOT and had **199.0823 test GNOT** after deployment and ABAC. Total balance reduction: **0.9177 test GNOT**, including gas and locked storage deposits. ABAC alone cost **0.1501 test GNOT**: 0.1 gas fee plus 0.0501 storage deposit.
+
+Mainnet balance was **0 GNOT** and the intended address-based path was absent at the last [read-only preflight](docs/mainnet-preflight.json). Current rates are 1 ugnot per 1,000 gas and 100 ugnot per storage byte. Reusing observed Onyx storage with two 10M-gas transactions projects **737,700 ugnot = 0.7377 GNOT**. **This is not an exact mainnet quote.** A sponsored **1 GNOT** is requested as a buffer; the proposed combined fee/deposit cap is 0.82 GNOT. Exact cost requires an owner-approved private simulation after funding.
+
+[Deployment handoff](docs/DEPLOYMENT.md) · [Funding request draft](docs/FUNDING-REQUEST.md) · [Demo script](docs/DEMO.md) · [DoraHacks materials](docs/SUBMISSION.md) · [Progress](docs/PROGRESS.md).
+
+The [official event page](https://dorahacks.io/hackathon/gnome-tavern/detail), inspected in a real browser, requires mainnet by **18 December 2026, 01:00 UTC / 06:30 IST**. Scheduled GNOT funding batches have ended. No submission or organizer message has been sent.
 
 ## Scope and credits
 
-Double Ticket is the only shipped challenge. The optional Go CLI and Missing Penny remain deferred until deployment is secured. The frontend uses system fallbacks for Inter/Geist and IBM Plex Mono; it makes no font-service request. The branching-path logo is original SVG. [Gno](https://github.com/gnolang/gno) supplies the VM, development chain and native web interface. [LinkeDOM](https://github.com/WebReflection/linkedom) and [Playwright](https://playwright.dev/) are test-only dependencies. GitHub Pages and Actions host and verify the public demo; no paid backend is needed.
+Double Ticket is the only challenge. A second challenge, leaderboard and separate CLI remain deferred. The original branching-path logo is SVG; fonts use local system fallbacks with no font-service requests. [Gno](https://github.com/gnolang/gno) supplies the VM, local chain and native web UI. [LinkeDOM](https://github.com/WebReflection/linkedom) and [Playwright](https://playwright.dev/) are test-only dependencies. FFmpeg creates the demo; GitHub Pages, Actions and Releases provide free hosting and verification.
 
-An open-source license has not been selected by the owner. Code published to Gno.land is subject to the network's applicable license and publishing terms. Toolchain binaries, local keys, caches and chain state are excluded from the public repository.
+An open-source license has not been selected by the owner. Code deployed to Gno.land is subject to the network's applicable publishing terms. Keys, wallet databases, caches, browser profiles and chain state are excluded from the repository.
